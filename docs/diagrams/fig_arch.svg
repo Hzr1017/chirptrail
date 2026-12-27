@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 830" width="1240" height="830" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f9f6"/></linearGradient>
+    <linearGradient id="gTitle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f3b2d"/><stop offset="1" stop-color="#1f7a5a"/></linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#123b2e" flood-opacity="0.10"/></filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fb3a4"/></marker>
+  </defs>
+
+  <rect width="1240" height="830" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1240" height="8" fill="url(#gTitle)"/>
+
+  <text x="620" y="46" text-anchor="middle" font-size="25" font-weight="700" fill="#123b2e" letter-spacing="1">虫鸣鸟迹·校园生物多样性观测平台 系统总体架构图</text>
+  <text x="620" y="70" text-anchor="middle" font-size="13" fill="#6b7c75">B/S 分层架构 · 自研轻量 MVC 框架 · 前后端分离 · 本地大模型与本地图像模型双引擎</text>
+
+  <!-- ============ 表现层 ============ -->
+  <rect x="40" y="92" width="1160" height="116" rx="14" fill="#f3faf6" stroke="#cfe6da" stroke-width="1.5"/>
+  <rect x="40" y="92" width="104" height="116" rx="14" fill="#1f7a5a"/>
+  <rect x="130" y="92" width="14" height="116" fill="#1f7a5a"/>
+  <text x="92" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">表现层</text>
+  <text x="92" y="162" text-anchor="middle" font-size="11.5" fill="#cfe9dd">Presentation</text>
+
+  <g filter="url(#shadow)">
+    <rect x="164" y="106" width="322" height="88" rx="12" fill="#ffffff" stroke="#cfe6da"/>
+    <rect x="164" y="106" width="6" height="88" rx="3" fill="#1f7a5a"/>
+    <text x="184" y="132" font-size="15" font-weight="700" fill="#173f31">PC 管理端（/）</text>
+    <text x="184" y="154" font-size="12" fill="#4a5c55">Vue 3.5 + Vite 5 + Element Plus + Pinia</text>
+    <text x="184" y="174" font-size="12" fill="#4a5c55">ECharts 5 · Axios · 18 个业务页面</text>
+    <text x="470" y="132" text-anchor="end" font-size="11" fill="#8aa39a">管理员 / 审核专家</text>
+
+    <rect x="503" y="106" width="322" height="88" rx="12" fill="#ffffff" stroke="#cfe6da"/>
+    <rect x="503" y="106" width="6" height="88" rx="3" fill="#2b8a66"/>
+    <text x="523" y="132" font-size="15" font-weight="700" fill="#173f31">移动端 H5（/m/）</text>
+    <text x="523" y="154" font-size="12" fill="#4a5c55">Vue 3.5 + Vite 5 + Vant 4 · Hash 路由</text>
+    <text x="523" y="174" font-size="12" fill="#4a5c55">拍照识物 · AI 问答 · 活动报名 · 我的</text>
+    <text x="809" y="132" text-anchor="end" font-size="11" fill="#8aa39a">观测员</text>
+
+    <rect x="842" y="106" width="342" height="88" rx="12" fill="#ffffff" stroke="#cfe6da"/>
+    <rect x="842" y="106" width="6" height="88" rx="3" fill="#c58a22"/>
+    <text x="862" y="132" font-size="15" font-weight="700" fill="#173f31">数据可视化大屏（/screen）</text>
+    <text x="862" y="154" font-size="12" fill="#4a5c55">ECharts 5 · 三列 12 面板 · 15s 自动轮询</text>
+    <text x="862" y="174" font-size="12" fill="#4a5c55">总览 / 趋势 / 类群 / 区域 / AI 与审核</text>
+    <text x="1168" y="132" text-anchor="end" font-size="11" fill="#8aa39a">答辩演示</text>
+  </g>
+
+  <!-- 箭头1 -->
+  <path d="M620 212 L620 226" stroke="#8fb3a4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="636" y="224" font-size="10.5" fill="#7d938a">HTTP/JSON · multipart 图片上传 · JWT Bearer</text>
+
+  <!-- ============ 接入与安全层 ============ -->
+  <rect x="40" y="232" width="1160" height="98" rx="14" fill="#f1f7fb" stroke="#cfe0ee" stroke-width="1.5"/>
+  <rect x="40" y="232" width="104" height="98" rx="14" fill="#2b6f8a"/>
+  <rect x="130" y="232" width="14" height="98" fill="#2b6f8a"/>
+  <text x="92" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">接入与</text>
+  <text x="92" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">安全层</text>
+
+  <g filter="url(#shadow)">
+    <rect x="164" y="248" width="246" height="66" rx="11" fill="#ffffff" stroke="#cfe0ee"/>
+    <text x="180" y="273" font-size="14" font-weight="700" fill="#1d4a60">API 路由与分发</text>
+    <text x="180" y="294" font-size="11.5" fill="#4a5c55">ApiServlet 111 条路由 · Result 统一响应</text>
+
+    <rect x="424" y="248" width="246" height="66" rx="11" fill="#ffffff" stroke="#cfe0ee"/>
+    <text x="440" y="273" font-size="14" font-weight="700" fill="#1d4a60">认证与令牌</text>
+    <text x="440" y="294" font-size="11.5" fill="#4a5c55">AuthFilter · JWT(HS256) · jti 黑名单</text>
+
+    <rect x="684" y="248" width="246" height="66" rx="11" fill="#ffffff" stroke="#cfe0ee"/>
+    <text x="700" y="273" font-size="14" font-weight="700" fill="#1d4a60">RBAC 权限控制</text>
+    <text x="700" y="294" font-size="11.5" fill="#4a5c55">PUBLIC / LOGIN / EXPERT·ADMIN 细粒度</text>
+
+    <rect x="944" y="248" width="240" height="66" rx="11" fill="#ffffff" stroke="#cfe0ee"/>
+    <text x="960" y="273" font-size="14" font-weight="700" fill="#1d4a60">安全风控</text>
+    <text x="960" y="294" font-size="11.5" fill="#4a5c55">图形验证码 · 连续失败锁定 · CORS</text>
+  </g>
+
+  <!-- 箭头2 -->
+  <path d="M620 330 L620 344" stroke="#8fb3a4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="636" y="342" font-size="10.5" fill="#7d938a">UserContext(ThreadLocal) · 统一参数校验 · 写操作自动记录操作日志</text>
+
+  <!-- ============ 业务与智能层 ============ -->
+  <rect x="40" y="350" width="1160" height="192" rx="14" fill="#fbf8f1" stroke="#ecdcbd" stroke-width="1.5"/>
+  <rect x="40" y="350" width="104" height="192" rx="14" fill="#9c6a17"/>
+  <rect x="130" y="350" width="14" height="192" fill="#9c6a17"/>
+  <text x="92" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">业务与</text>
+  <text x="92" y="452" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">智能层</text>
+  <text x="92" y="478" text-anchor="middle" font-size="11.5" fill="#f1dcb4">Service</text>
+
+  <!-- A 核心业务 -->
+  <rect x="164" y="364" width="322" height="164" rx="12" fill="#ffffff" stroke="#d6e8de" filter="url(#shadow)"/>
+  <rect x="164" y="364" width="322" height="34" rx="12" fill="#1f7a5a"/>
+  <rect x="164" y="386" width="322" height="12" fill="#1f7a5a"/>
+  <text x="182" y="386" font-size="14" font-weight="700" fill="#fff">A · 核心业务服务</text>
+  <g font-size="12.2" fill="#3d4f47">
+    <text x="184" y="424">• 观测上报、修改重提、撤回与每日限额</text>
+    <text x="184" y="446">• 物种图鉴、类群字典、收藏与科普档案</text>
+    <text x="184" y="468">• 审核工作台、批量通过/驳回、乐观锁防并发</text>
+    <text x="184" y="490">• 观测活动发布、报名、签到与积分发放</text>
+    <text x="184" y="512">• 公告 / 意见反馈 / 观测区域 / 用户权限</text>
+  </g>
+
+  <!-- B 智能服务 -->
+  <g>
+    <rect x="503" y="364" width="322" height="164" rx="12" fill="#ffffff" stroke="#f0dcb4" filter="url(#shadow)"/>
+    <rect x="503" y="364" width="322" height="34" rx="12" fill="#b87a16"/>
+    <rect x="503" y="386" width="322" height="12" fill="#b87a16"/>
+    <text x="521" y="386" font-size="14" font-weight="700" fill="#fff">B · 智能服务（本地大模型 + 本地视觉）</text>
+    <g font-size="12.2" fill="#4f4332">
+      <text x="523" y="424">• 图像识别：MobileNetV2 → ImageNet → 物种 Top-3</text>
+      <text x="523" y="446">• 低置信度由大模型推荐近缘种，再以规则兜底</text>
+      <text x="523" y="468">• 智能问答：观测指引 / 物种百科 / 审核辅助</text>
+      <text x="523" y="490">• 科普 / 润色 / 审核建议 / AI 周报 / 每日贴士</text>
+      <text x="523" y="512">• AI 调用日志、耗时、成功率与准确率统计</text>
+    </g>
+  </g>
+
+  <!-- C 基础支撑 -->
+  <g>
+    <rect x="842" y="364" width="342" height="164" rx="12" fill="#ffffff" stroke="#d5e0db" filter="url(#shadow)"/>
+    <rect x="842" y="364" width="342" height="34" rx="12" fill="#4b5d56"/>
+    <rect x="842" y="386" width="342" height="12" fill="#4b5d56"/>
+    <text x="860" y="386" font-size="14" font-weight="700" fill="#fff">C · 框架与基础支撑</text>
+    <g font-size="12.2" fill="#3d4f47">
+      <text x="862" y="424">• 自研轻量 MVC：Router / Ctx / Result / 分页</text>
+      <text x="862" y="446">• 连接池 + PreparedStatement 防注入 + 事务</text>
+      <text x="862" y="468">• 统一校验 Validate / 全局异常 BizException</text>
+      <text x="862" y="490">• BCrypt 密码散列 · 异步日志 LogService</text>
+      <text x="862" y="512">• 运行指标 Metrics 与系统自监控</text>
+    </g>
+  </g>
+
+  <!-- 箭头3 -->
+  <path d="M620 542 L620 556" stroke="#8fb3a4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="636" y="554" font-size="10.5" fill="#7d938a">JDBC · PreparedStatement · 文件流 · HTTP 调用本地模型服务</text>
+
+  <!-- ============ 数据与运行层 ============ -->
+  <rect x="40" y="562" width="1160" height="132" rx="14" fill="#f4f7f5" stroke="#d7e1dc" stroke-width="1.5"/>
+  <rect x="40" y="562" width="104" height="132" rx="14" fill="#4b5d56"/>
+  <rect x="130" y="562" width="14" height="132" fill="#4b5d56"/>
+  <text x="92" y="618" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">数据与</text>
+  <text x="92" y="640" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">运行层</text>
+  <text x="92" y="664" text-anchor="middle" font-size="11.5" fill="#cfdcd6">Data</text>
+
+  <g filter="url(#shadow)">
+    <rect x="164" y="578" width="240" height="100" rx="12" fill="#ffffff" stroke="#d7e1dc"/>
+    <text x="180" y="604" font-size="14" font-weight="700" fill="#2e4039">MySQL 8.4 数据库</text>
+    <text x="180" y="627" font-size="11.8" fill="#4a5c55">库 chirptrail · 17 张业务表</text>
+    <text x="180" y="648" font-size="11.8" fill="#4a5c55">用户 / 物种 / 观测 / 审核 / 活动</text>
+    <text x="180" y="668" font-size="11.8" fill="#4a5c55">AI 日志 / 问答 / 字典 / 日志</text>
+
+    <rect x="418" y="578" width="240" height="100" rx="12" fill="#ffffff" stroke="#d7e1dc"/>
+    <text x="434" y="604" font-size="14" font-weight="700" fill="#2e4039">本地文件存储</text>
+    <text x="434" y="627" font-size="11.8" fill="#4a5c55">uploads/ 物种·观测·活动·头像</text>
+    <text x="434" y="648" font-size="11.8" fill="#4a5c55">魔数校验 · MD5 去重</text>
+    <text x="434" y="668" font-size="11.8" fill="#4a5c55">路径穿越防护 · 缓存响应</text>
+
+    <rect x="672" y="578" width="252" height="100" rx="12" fill="#fffaf1" stroke="#efdcb6"/>
+    <text x="688" y="604" font-size="14" font-weight="700" fill="#7a5512">模型推理服务（本地）</text>
+    <text x="688" y="627" font-size="11.8" fill="#5a4a30">Ollama · qwen3.5-9b（11434）</text>
+    <text x="688" y="648" font-size="11.8" fill="#5a4a30">ONNX Runtime · MobileNetV2</text>
+    <text x="688" y="668" font-size="11.8" fill="#5a4a30">ImageNet 1000 类 → 图鉴映射</text>
+
+    <rect x="938" y="578" width="246" height="100" rx="12" fill="#ffffff" stroke="#d7e1dc"/>
+    <text x="954" y="604" font-size="14" font-weight="700" fill="#2e4039">运行环境</text>
+    <text x="954" y="627" font-size="11.8" fill="#4a5c55">Tomcat 9.0 + JDK 17（8080）</text>
+    <text x="954" y="648" font-size="11.8" fill="#4a5c55">Windows / Linux 均可部署</text>
+    <text x="954" y="668" font-size="11.8" fill="#4a5c55">一键脚本 deploy.sh 编译部署</text>
+  </g>
+
+  <!-- 底部技术栈 -->
+  <rect x="40" y="712" width="1160" height="92" rx="12" fill="#0f3b2d"/>
+  <text x="66" y="744" font-size="13.5" font-weight="700" fill="#f4c95d">技术栈</text>
+  <text x="66" y="770" font-size="12.5" fill="#dcebe3">后端：Java 17 · Servlet 4.0 · JDBC · MySQL 8.4.9 · Gson · jBCrypt · ONNX Runtime 1.18 · java.net.http · java.util.logging</text>
+  <text x="66" y="792" font-size="12.5" fill="#dcebe3">前端：Vue 3.5 · Vite 5 · Vue Router 4 · Pinia · Element Plus · Vant 4 · ECharts 5 · Axios · Day.js　　智能：Ollama qwen3.5-9b · MobileNetV2(ONNX)</text>
+</svg>

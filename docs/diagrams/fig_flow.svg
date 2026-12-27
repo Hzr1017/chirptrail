@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1060" width="1240" height="1060" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <filter id="sh" x="-6%" y="-8%" width="112%" height="124%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#123b2e" flood-opacity="0.10"/></filter>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6f8b7f"/></marker>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f9e6e"/></marker>
+    <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c26a4a"/></marker>
+  </defs>
+  <rect width="1240" height="1060" fill="#ffffff"/>
+  <rect x="0" y="0" width="1240" height="6" fill="#1f7a5a"/>
+
+  <text x="620" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#123b2e" letter-spacing="1">观测上报与审核业务流程图</text>
+  <text x="1228" y="36" text-anchor="end" font-size="11.5" fill="#7d938a">实线箭头：正常流转　　虚线箭头：驳回后修改重提</text>
+
+  <g transform="translate(0,46)">
+    <!-- 泳道 -->
+    <rect x="40" y="70" width="290" height="920" rx="12" fill="#f4faf7" stroke="#d6e8de" stroke-dasharray="5 4"/>
+    <rect x="345" y="70" width="550" height="920" rx="12" fill="#fdfaf3" stroke="#ecdcbd" stroke-dasharray="5 4"/>
+    <rect x="910" y="70" width="290" height="920" rx="12" fill="#f3f8fb" stroke="#d3e2ec" stroke-dasharray="5 4"/>
+
+    <rect x="40" y="24" width="290" height="40" rx="10" fill="#1f7a5a"/>
+    <text x="185" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">观测者（移动端 H5 / PC 端）</text>
+    <rect x="345" y="24" width="550" height="40" rx="10" fill="#b87a16"/>
+    <text x="620" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">系统（Servlet 后端 + 本地 AI 引擎 + MySQL）</text>
+    <rect x="910" y="24" width="290" height="40" rx="10" fill="#2b6f8a"/>
+    <text x="1055" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">审核专家（PC 管理端）</text>
+
+    <!-- A1 -->
+    <rect x="55" y="100" width="260" height="60" rx="30" fill="#e3f4ec" stroke="#1f7a5a" stroke-width="1.6" filter="url(#sh)"/>
+    <text x="185" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#14483a">① 拍照 / 选择观测照片</text>
+    <text x="185" y="146" text-anchor="middle" font-size="11.5" fill="#4a5c55">1~3 张，JPG / PNG / WebP，单张 ≤5MB</text>
+
+    <!-- B1 -->
+    <rect x="370" y="100" width="500" height="60" rx="12" fill="#fffdf8" stroke="#d9b26a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="390" y="125" font-size="13.5" font-weight="700" fill="#6d4a10">② 图片校验与存储</text>
+    <text x="390" y="146" font-size="11.5" fill="#4a5c55">文件头魔数校验 · 大小与像素校验 · MD5 重复检测 · 写入 uploads 与 image 表</text>
+
+    <!-- B3 -->
+    <rect x="370" y="290" width="500" height="92" rx="12" fill="#fffdf8" stroke="#d9b26a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="390" y="315" font-size="13.5" font-weight="700" fill="#6d4a10">③ 本地图像识别与物种映射（ONNX Runtime）</text>
+    <text x="390" y="337" font-size="11.5" fill="#4a5c55">预处理：短边缩放 256 → 中心裁剪 224×224 → 归一化；MobileNetV2 输出 ImageNet 概率</text>
+    <text x="390" y="356" font-size="11.5" fill="#4a5c55">映射：ai_class_index → 校园物种图鉴，生成 Top-3 候选与置信度分级（≥0.6 / 0.3~0.6 / &lt;0.3）</text>
+    <text x="390" y="375" font-size="11.5" fill="#4a5c55">低置信度时调用本地大模型补充近缘物种，仍无结果则按类群与描述规则兜底</text>
+
+    <!-- B2 label on arrow? skip -->
+
+    <!-- A2 -->
+    <rect x="55" y="296" width="260" height="80" rx="12" fill="#e9f6f0" stroke="#1f7a5a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="185" y="322" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14483a">④ 查看 Top-3 候选并确认信息</text>
+    <text x="185" y="343" text-anchor="middle" font-size="11.5" fill="#4a5c55">选择/修改物种名称、类群、区域、</text>
+    <text x="185" y="361" text-anchor="middle" font-size="11.5" fill="#4a5c55">时间、生境、天气与观测描述（可 AI 润色）</text>
+
+    <!-- A3 -->
+    <rect x="55" y="420" width="260" height="60" rx="30" fill="#d9f0e5" stroke="#1f7a5a" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="185" y="447" text-anchor="middle" font-size="14" font-weight="700" fill="#14483a">⑤ 提交观测记录</text>
+    <text x="185" y="467" text-anchor="middle" font-size="11.5" fill="#4a5c55">携带图片编号与 AI 候选</text>
+
+    <!-- B6 -->
+    <rect x="370" y="420" width="500" height="74" rx="12" fill="#fffdf8" stroke="#d9b26a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="390" y="447" font-size="13.5" font-weight="700" fill="#6d4a10">⑥ 提交校验与事务入库</text>
+    <text x="390" y="468" font-size="11.5" fill="#4a5c55">必填项 / 长度 / 类群 / 时间合法性校验；每日提交 ≤30 条限额；事务写入观测记录</text>
+    <text x="390" y="486" font-size="11.5" fill="#4a5c55">（状态 PENDING、风险等级、AI 候选 JSON）、AI 调用日志与操作日志，生成观测编号</text>
+
+    <!-- C1 -->
+    <rect x="925" y="420" width="260" height="74" rx="12" fill="#eef6fb" stroke="#2b6f8a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="1055" y="447" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4a60">⑦ 审核工作台：待审队列</text>
+    <text x="1055" y="468" text-anchor="middle" font-size="11.5" fill="#4a5c55">按风险等级排序，查看图片、</text>
+    <text x="1055" y="486" text-anchor="middle" font-size="11.5" fill="#4a5c55">AI 候选、置信度与观测描述</text>
+
+    <!-- C2 -->
+    <rect x="925" y="535" width="260" height="74" rx="12" fill="#eef6fb" stroke="#2b6f8a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="1055" y="562" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4a60">⑧ 核对并获取 AI 审核建议</text>
+    <text x="1055" y="583" text-anchor="middle" font-size="11.5" fill="#4a5c55">大模型结合记录与物种知识库，</text>
+    <text x="1055" y="601" text-anchor="middle" font-size="11.5" fill="#4a5c55">给出采纳 / 存疑 / 驳回建议与理由</text>
+
+    <!-- D2 -->
+    <polygon points="1055,640 1175,682 1055,724 935,682" fill="#fff3d6" stroke="#c58a22" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="1055" y="678" text-anchor="middle" font-size="13" font-weight="700" fill="#6d4a10">记录真实、</text>
+    <text x="1055" y="696" text-anchor="middle" font-size="13" font-weight="700" fill="#6d4a10">物种正确？</text>
+
+    <!-- C3 驳回 -->
+    <rect x="925" y="770" width="260" height="62" rx="12" fill="#fdf1ec" stroke="#c26a4a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="1055" y="795" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a3a20">⑨ 填写驳回理由并驳回</text>
+    <text x="1055" y="815" text-anchor="middle" font-size="11.5" fill="#5a4a40">特征不符 / 图片非本人拍摄 / 描述过少…</text>
+
+    <!-- B7 通过 -->
+    <rect x="370" y="748" width="500" height="86" rx="12" fill="#eefaf3" stroke="#2f9e6e" stroke-width="1.8" filter="url(#sh)"/>
+    <text x="390" y="775" font-size="13.5" font-weight="700" fill="#17604a">⑩ 通过事务处理</text>
+    <text x="390" y="797" font-size="11.5" fill="#3d4f47">状态 PENDING → APPROVED · 确认物种（species_id、AI 首选命中标记）· 作者积分 +10</text>
+    <text x="390" y="816" font-size="11.5" fill="#3d4f47">写入审核轨迹（audit_log）· 更新图鉴观测计数，大屏统计实时可见</text>
+
+    <!-- B8 驳回 -->
+    <rect x="370" y="862" width="500" height="62" rx="12" fill="#fdf3ee" stroke="#c26a4a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="390" y="887" font-size="13.5" font-weight="700" fill="#8a3a20">⑪ 驳回事务处理</text>
+    <text x="390" y="907" font-size="11.5" fill="#5a4a40">状态 PENDING → REJECTED · 记录驳回理由 · 写入审核轨迹与操作日志</text>
+
+    <!-- A4 -->
+    <rect x="55" y="748" width="260" height="62" rx="12" fill="#e9f6f0" stroke="#1f7a5a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="185" y="773" text-anchor="middle" font-size="13.5" font-weight="700" fill="#17604a">⑫ 查看结果：已通过</text>
+    <text x="185" y="793" text-anchor="middle" font-size="11.5" fill="#4a5c55">积分入账，记录进入图鉴与统计</text>
+
+    <!-- A5 -->
+    <rect x="55" y="862" width="260" height="62" rx="12" fill="#fdf1ec" stroke="#c26a4a" stroke-width="1.5" filter="url(#sh)"/>
+    <text x="185" y="887" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a3a20">⑬ 查看驳回原因</text>
+    <text x="185" y="907" text-anchor="middle" font-size="11.5" fill="#5a4a40">可修改后重新提交（每日限额内）</text>
+
+    <!-- 连线 -->
+    <path d="M315 130 H368" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M620 160 V288" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M370 336 H317" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M185 376 V418" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M315 450 H368" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M870 457 H923" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M1055 494 V533" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M1055 609 V638" stroke="#6f8b7f" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- 通过：菱形左顶点 -> 左折 -> 下 -> B7 顶部 -->
+    <path d="M935 682 H800 V746" stroke="#2f9e6e" stroke-width="2.2" fill="none" marker-end="url(#arG)"/>
+    <text x="852" y="674" font-size="12" font-weight="700" fill="#1f7a5a">通过</text>
+
+    <!-- 驳回：菱形下顶点 -> C3 -->
+    <path d="M1055 724 V768" stroke="#c26a4a" stroke-width="2.2" marker-end="url(#arR)"/>
+    <text x="1068" y="750" font-size="12" font-weight="700" fill="#b05436">驳回</text>
+
+    <!-- C3 -> B8 -->
+    <path d="M925 801 H898 V893 H872" stroke="#c26a4a" stroke-width="2" fill="none" marker-end="url(#arR)"/>
+
+    <!-- B7 -> A4 -->
+    <path d="M370 781 H317" stroke="#2f9e6e" stroke-width="2.2" marker-end="url(#arG)"/>
+    <!-- B8 -> A5 -->
+    <path d="M370 893 H317" stroke="#c26a4a" stroke-width="2" marker-end="url(#arR)"/>
+
+    <!-- A5 -> A2 修改重提（左侧回流虚线） -->
+    <path d="M55 893 H34 V336 H53" stroke="#c26a4a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arR)"/>
+    <text x="28" y="620" font-size="11.5" fill="#b05436" transform="rotate(-90 28 620)" text-anchor="middle">修改后重新提交审核</text>
+
+    <!-- 底部说明 -->
+    <text x="620" y="978" text-anchor="middle" font-size="11.5" fill="#7d938a">注：编号 ①~⑬ 为流程顺序；AI 识别与审核建议均为辅助手段，最终物种认定与审核结论由审核专家（或管理员）确认。</text>
+  </g>
+</svg>
