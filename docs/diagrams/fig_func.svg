@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 706" width="1240" height="706" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <linearGradient id="rootG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3b2d"/><stop offset="1" stop-color="#1f7a5a"/></linearGradient>
+    <filter id="sh" x="-6%" y="-8%" width="112%" height="122%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#123b2e" flood-opacity="0.10"/></filter>
+  </defs>
+  <rect width="1240" height="706" fill="#ffffff"/>
+  <rect x="0" y="0" width="1240" height="6" fill="url(#rootG)"/>
+
+  <!-- 根节点 -->
+  <rect x="380" y="40" width="480" height="62" rx="16" fill="url(#rootG)" filter="url(#sh)"/>
+  <text x="620" y="68" text-anchor="middle" font-size="19.5" font-weight="700" fill="#fff" letter-spacing="1">虫鸣鸟迹 · 校园生物多样性观测平台</text>
+  <text x="620" y="90" text-anchor="middle" font-size="12" fill="#cfe9dd">系统功能结构图（按角色端划分，共 4 个端、24 项功能）</text>
+
+  <!-- 连接线 -->
+  <path d="M620 102 V144" stroke="#9fb9ac" stroke-width="2"/>
+  <path d="M185 144 H1055" stroke="#9fb9ac" stroke-width="2"/>
+  <path d="M185 144 V166 M475 144 V166 M765 144 V166 M1055 144 V166" stroke="#9fb9ac" stroke-width="2"/>
+
+  <!-- ===== A 观测员端 ===== -->
+  <rect x="50" y="166" width="270" height="58" rx="12" fill="#1f7a5a" filter="url(#sh)"/>
+  <text x="185" y="191" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">A · 观测员端</text>
+  <text x="185" y="211" text-anchor="middle" font-size="11.5" fill="#cfe9dd">PC 端 + 移动端 H5</text>
+  <path d="M185 224 V248" stroke="#9fc9b6" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#2f3f39">
+    <rect x="50" y="250" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="270" r="4" fill="#1f7a5a"/><text x="80" y="275">观测拍照上传（≤3 张）</text>
+    <rect x="50" y="302" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="322" r="4" fill="#1f7a5a"/><text x="80" y="327">AI 识物：Top-3 候选与置信度</text>
+    <rect x="50" y="354" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="374" r="4" fill="#1f7a5a"/><text x="80" y="379">AI 自然助手问答（三场景）</text>
+    <rect x="50" y="406" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="426" r="4" fill="#1f7a5a"/><text x="80" y="431">物种图鉴浏览与收藏</text>
+    <rect x="50" y="458" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="478" r="4" fill="#1f7a5a"/><text x="80" y="483">活动报名、取消与签到</text>
+    <rect x="50" y="510" width="270" height="40" rx="9" fill="#f2faf6" stroke="#cfe6da" filter="url(#sh)"/><circle cx="68" cy="530" r="4" fill="#1f7a5a"/><text x="80" y="535">我的观测、审核进度与撤回</text>
+  </g>
+
+  <!-- ===== B 审核专家端 ===== -->
+  <rect x="340" y="166" width="270" height="58" rx="12" fill="#2b6f8a" filter="url(#sh)"/>
+  <text x="475" y="191" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">B · 审核专家端</text>
+  <text x="475" y="211" text-anchor="middle" font-size="11.5" fill="#d3e8f2">PC 管理端</text>
+  <path d="M475 224 V248" stroke="#a5c6d6" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#2f3f39">
+    <rect x="340" y="250" width="270" height="40" rx="9" fill="#f1f8fb" stroke="#cfe0ee" filter="url(#sh)"/><circle cx="358" cy="270" r="4" fill="#2b6f8a"/><text x="370" y="275">待审队列 · 风险分级排序</text>
+    <rect x="340" y="302" width="270" height="40" rx="9" fill="#f1f8fb" stroke="#cfe0ee" filter="url(#sh)"/><circle cx="358" cy="322" r="4" fill="#2b6f8a"/><text x="370" y="327">AI 审核辅助建议与候选比对</text>
+    <rect x="340" y="354" width="270" height="40" rx="9" fill="#f1f8fb" stroke="#cfe0ee" filter="url(#sh)"/><circle cx="358" cy="374" r="4" fill="#2b6f8a"/><text x="370" y="379">通过 / 驳回 / 批量审核</text>
+    <rect x="340" y="406" width="270" height="40" rx="9" fill="#f1f8fb" stroke="#cfe0ee" filter="url(#sh)"/><circle cx="358" cy="426" r="4" fill="#2b6f8a"/><text x="370" y="431">审核轨迹、观测检索与导出</text>
+    <rect x="340" y="458" width="270" height="40" rx="9" fill="#f1f8fb" stroke="#cfe0ee" filter="url(#sh)"/><circle cx="358" cy="478" r="4" fill="#2b6f8a"/><text x="370" y="483">活动发布与 AI 审核周报</text>
+  </g>
+
+  <!-- ===== C 系统管理端 ===== -->
+  <rect x="630" y="166" width="270" height="58" rx="12" fill="#9c6a17" filter="url(#sh)"/>
+  <text x="765" y="191" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">C · 系统管理端</text>
+  <text x="765" y="211" text-anchor="middle" font-size="11.5" fill="#f3e0ba">管理员</text>
+  <path d="M765 224 V248" stroke="#d9bd8b" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#2f3f39">
+    <rect x="630" y="250" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="270" r="4" fill="#b87a16"/><text x="660" y="275">用户与角色权限管理</text>
+    <rect x="630" y="302" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="322" r="4" fill="#b87a16"/><text x="660" y="327">物种图鉴维护与封面管理</text>
+    <rect x="630" y="354" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="374" r="4" fill="#b87a16"/><text x="660" y="379">活动发布与状态流转管理</text>
+    <rect x="630" y="406" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="426" r="4" fill="#b87a16"/><text x="660" y="431">评价反馈统计与回复</text>
+    <rect x="630" y="458" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="478" r="4" fill="#b87a16"/><text x="660" y="483">公告发布与观测区域维护</text>
+    <rect x="630" y="510" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="530" r="4" fill="#b87a16"/><text x="660" y="535">AI 提示词与系统参数配置</text>
+    <rect x="630" y="562" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="582" r="4" fill="#b87a16"/><text x="660" y="587">操作日志与登录日志审计</text>
+    <rect x="630" y="614" width="270" height="40" rx="9" fill="#fdf9f0" stroke="#ecdcbd" filter="url(#sh)"/><circle cx="648" cy="634" r="4" fill="#b87a16"/><text x="660" y="639">系统运行监控（JVM / AI / DB）</text>
+  </g>
+
+  <!-- ===== D 数据可视化大屏 ===== -->
+  <rect x="920" y="166" width="270" height="58" rx="12" fill="#6b4fa3" filter="url(#sh)"/>
+  <text x="1055" y="191" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">D · 数据可视化大屏</text>
+  <text x="1055" y="211" text-anchor="middle" font-size="11.5" fill="#ded3f2">/screen · 15s 轮询</text>
+  <path d="M1055 224 V248" stroke="#c3b3e0" stroke-width="1.6"/>
+  <g font-size="12.5" fill="#2f3f39">
+    <rect x="920" y="250" width="270" height="40" rx="9" fill="#f8f5fc" stroke="#ded2f0" filter="url(#sh)"/><circle cx="938" cy="270" r="4" fill="#6b4fa3"/><text x="950" y="275">观测总览与 8 项关键指标</text>
+    <rect x="920" y="302" width="270" height="40" rx="9" fill="#f8f5fc" stroke="#ded2f0" filter="url(#sh)"/><circle cx="938" cy="322" r="4" fill="#6b4fa3"/><text x="950" y="327">近 12 个月观测趋势分析</text>
+    <rect x="920" y="354" width="270" height="40" rx="9" fill="#f8f5fc" stroke="#ded2f0" filter="url(#sh)"/><circle cx="938" cy="374" r="4" fill="#6b4fa3"/><text x="950" y="379">类群结构 / 区域分布 / 时段分布</text>
+    <rect x="920" y="406" width="270" height="40" rx="9" fill="#f8f5fc" stroke="#ded2f0" filter="url(#sh)"/><circle cx="938" cy="426" r="4" fill="#6b4fa3"/><text x="950" y="431">热门物种与最新审核动态</text>
+    <rect x="920" y="458" width="270" height="40" rx="9" fill="#f8f5fc" stroke="#ded2f0" filter="url(#sh)"/><circle cx="938" cy="478" r="4" fill="#6b4fa3"/><text x="950" y="483">AI 调用效能与专家审核榜</text>
+  </g>
+</svg>

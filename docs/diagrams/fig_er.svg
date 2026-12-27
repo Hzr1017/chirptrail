@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1192" width="1240" height="1192" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+<defs>
+<filter id="sh" x="-6%" y="-6%" width="112%" height="118%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#123b2e" flood-opacity="0.10"/></filter>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6f8b7f"/></marker>
+</defs>
+<rect width="1240" height="1192" fill="#ffffff"/>
+<rect x="0" y="0" width="1240" height="6" fill="#1f7a5a"/>
+<text x="620" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#123b2e" letter-spacing="1">虫鸣鸟迹 · 数据库 E-R 图（核心实体与联系）</text>
+<text x="1228" y="38" text-anchor="end" font-size="11.5" fill="#7d938a">PK 主键 · FK 外键 · 1 : N 一对多</text>
+<rect x="60" y="56" width="270" height="204" rx="10" fill="#ffffff" stroke="#1f7a5a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M70,56 H320 Q330,56 330,66 V96 H60 V66 Q60,56 70,56 Z" fill="#1f7a5a"/>
+<text x="72" y="82" font-size="14" font-weight="700" fill="#ffffff">物种</text>
+<text x="318" y="82" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">species</text>
+<rect x="69" y="102" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="81" y="113.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="100" y="113" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="320" y="113" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="100" y="132" font-size="11.6" font-weight="600" fill="#243630">name_cn</text>
+<text x="320" y="132" text-anchor="end" font-size="10.3" fill="#7d8f87">varchar 中文名</text>
+<text x="100" y="151" font-size="11.6" font-weight="600" fill="#243630">name_latin</text>
+<text x="320" y="151" text-anchor="end" font-size="10.3" fill="#7d8f87">varchar 学名</text>
+<text x="100" y="170" font-size="11.6" font-weight="600" fill="#243630">category</text>
+<text x="320" y="170" text-anchor="end" font-size="10.3" fill="#7d8f87">类群</text>
+<text x="100" y="189" font-size="11.6" font-weight="600" fill="#243630">family</text>
+<text x="320" y="189" text-anchor="end" font-size="10.3" fill="#7d8f87">科</text>
+<text x="100" y="208" font-size="11.6" font-weight="600" fill="#243630">rarity</text>
+<text x="320" y="208" text-anchor="end" font-size="10.3" fill="#7d8f87">稀有度</text>
+<text x="100" y="227" font-size="11.6" font-weight="600" fill="#243630">ai_class_index</text>
+<text x="320" y="227" text-anchor="end" font-size="10.3" fill="#7d8f87">模型类别索引</text>
+<text x="100" y="246" font-size="11.6" font-weight="600" fill="#243630">cover_image</text>
+<text x="320" y="246" text-anchor="end" font-size="10.3" fill="#7d8f87">封面图</text>
+<rect x="60" y="286" width="270" height="204" rx="10" fill="#ffffff" stroke="#1f7a5a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M70,286 H320 Q330,286 330,296 V326 H60 V296 Q60,286 70,286 Z" fill="#1f7a5a"/>
+<text x="72" y="312" font-size="14" font-weight="700" fill="#ffffff">用户</text>
+<text x="318" y="312" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">sys_user</text>
+<rect x="69" y="332" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="81" y="343.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="100" y="343" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="320" y="343" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="100" y="362" font-size="11.6" font-weight="600" fill="#243630">username</text>
+<text x="320" y="362" text-anchor="end" font-size="10.3" fill="#7d8f87">账号（唯一）</text>
+<text x="100" y="381" font-size="11.6" font-weight="600" fill="#243630">password</text>
+<text x="320" y="381" text-anchor="end" font-size="10.3" fill="#7d8f87">BCrypt 散列</text>
+<text x="100" y="400" font-size="11.6" font-weight="600" fill="#243630">nickname</text>
+<text x="320" y="400" text-anchor="end" font-size="10.3" fill="#7d8f87">昵称</text>
+<text x="100" y="419" font-size="11.6" font-weight="600" fill="#243630">role</text>
+<text x="320" y="419" text-anchor="end" font-size="10.3" fill="#7d8f87">ADMIN/EXPERT/USER</text>
+<text x="100" y="438" font-size="11.6" font-weight="600" fill="#243630">points</text>
+<text x="320" y="438" text-anchor="end" font-size="10.3" fill="#7d8f87">积分</text>
+<text x="100" y="457" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="320" y="457" text-anchor="end" font-size="10.3" fill="#7d8f87">1 正常 / 0 停用</text>
+<text x="100" y="476" font-size="11.6" font-weight="600" fill="#243630">avatar</text>
+<text x="320" y="476" text-anchor="end" font-size="10.3" fill="#7d8f87">头像</text>
+<rect x="60" y="546" width="270" height="147" rx="10" fill="#ffffff" stroke="#1f7a5a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M70,546 H320 Q330,546 330,556 V586 H60 V556 Q60,546 70,546 Z" fill="#1f7a5a"/>
+<text x="72" y="572" font-size="14" font-weight="700" fill="#ffffff">意见反馈</text>
+<text x="318" y="572" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">feedback</text>
+<rect x="69" y="592" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="81" y="603.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="100" y="603" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="320" y="603" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="69" y="611" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="81" y="622.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="100" y="622" font-size="11.6" font-weight="600" fill="#243630">user_id</text>
+<text x="320" y="622" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<text x="100" y="641" font-size="11.6" font-weight="600" fill="#243630">type</text>
+<text x="320" y="641" text-anchor="end" font-size="10.3" fill="#7d8f87">EVAL/SUGGEST/ISSUE</text>
+<text x="100" y="660" font-size="11.6" font-weight="600" fill="#243630">content</text>
+<text x="320" y="660" text-anchor="end" font-size="10.3" fill="#7d8f87">反馈内容</text>
+<text x="100" y="679" font-size="11.6" font-weight="600" fill="#243630">reply</text>
+<text x="320" y="679" text-anchor="end" font-size="10.3" fill="#7d8f87">管理员回复</text>
+<rect x="60" y="736" width="270" height="166" rx="10" fill="#ffffff" stroke="#1f7a5a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M70,736 H320 Q330,736 330,746 V776 H60 V746 Q60,736 70,736 Z" fill="#1f7a5a"/>
+<text x="72" y="762" font-size="14" font-weight="700" fill="#ffffff">公告</text>
+<text x="318" y="762" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">notice</text>
+<rect x="69" y="782" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="81" y="793.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="100" y="793" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="320" y="793" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="100" y="812" font-size="11.6" font-weight="600" fill="#243630">title</text>
+<text x="320" y="812" text-anchor="end" font-size="10.3" fill="#7d8f87">标题</text>
+<text x="100" y="831" font-size="11.6" font-weight="600" fill="#243630">type</text>
+<text x="320" y="831" text-anchor="end" font-size="10.3" fill="#7d8f87">ANNOUNCE/RULE/EVENT</text>
+<text x="100" y="850" font-size="11.6" font-weight="600" fill="#243630">content</text>
+<text x="320" y="850" text-anchor="end" font-size="10.3" fill="#7d8f87">正文</text>
+<text x="100" y="869" font-size="11.6" font-weight="600" fill="#243630">top</text>
+<text x="320" y="869" text-anchor="end" font-size="10.3" fill="#7d8f87">是否置顶</text>
+<text x="100" y="888" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="320" y="888" text-anchor="end" font-size="10.3" fill="#7d8f87">1 已发布 / 0 草稿</text>
+<rect x="60" y="930" width="270" height="147" rx="10" fill="#ffffff" stroke="#6b4fa3" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M70,930 H320 Q330,930 330,940 V970 H60 V940 Q60,930 70,930 Z" fill="#6b4fa3"/>
+<text x="72" y="956" font-size="14" font-weight="700" fill="#ffffff">问答会话</text>
+<text x="318" y="956" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">chat_session</text>
+<rect x="69" y="976" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="81" y="987.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="100" y="987" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="320" y="987" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="69" y="995" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="81" y="1006.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="100" y="1006" font-size="11.6" font-weight="600" fill="#243630">user_id</text>
+<text x="320" y="1006" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<text x="100" y="1025" font-size="11.6" font-weight="600" fill="#243630">scene</text>
+<text x="320" y="1025" text-anchor="end" font-size="10.3" fill="#7d8f87">GUIDE/SPECIES/AUDIT</text>
+<text x="100" y="1044" font-size="11.6" font-weight="600" fill="#243630">title</text>
+<text x="320" y="1044" text-anchor="end" font-size="10.3" fill="#7d8f87">会话标题</text>
+<text x="100" y="1063" font-size="11.6" font-weight="600" fill="#243630">message_count</text>
+<text x="320" y="1063" text-anchor="end" font-size="10.3" fill="#7d8f87">消息数</text>
+<rect x="460" y="50" width="300" height="166" rx="10" fill="#ffffff" stroke="#2b6f8a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M470,50 H750 Q760,50 760,60 V90 H460 V60 Q460,50 470,50 Z" fill="#2b6f8a"/>
+<text x="472" y="76" font-size="14" font-weight="700" fill="#ffffff">观测区域</text>
+<text x="748" y="76" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">region</text>
+<rect x="469" y="96" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="481" y="107.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="500" y="107" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="750" y="107" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="500" y="126" font-size="11.6" font-weight="600" fill="#243630">name</text>
+<text x="750" y="126" text-anchor="end" font-size="10.3" fill="#7d8f87">区域名称</text>
+<text x="500" y="145" font-size="11.6" font-weight="600" fill="#243630">area_type</text>
+<text x="750" y="145" text-anchor="end" font-size="10.3" fill="#7d8f87">区域类型</text>
+<text x="500" y="164" font-size="11.6" font-weight="600" fill="#243630">center_lng / center_lat</text>
+<text x="750" y="164" text-anchor="end" font-size="10.3" fill="#7d8f87">中心经纬度</text>
+<text x="500" y="183" font-size="11.6" font-weight="600" fill="#243630">radius</text>
+<text x="750" y="183" text-anchor="end" font-size="10.3" fill="#7d8f87">半径（米）</text>
+<text x="500" y="202" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="750" y="202" text-anchor="end" font-size="10.3" fill="#7d8f87">启用状态</text>
+<rect x="460" y="250" width="300" height="318" rx="10" fill="#ffffff" stroke="#b87a16" stroke-width="2.2" filter="url(#sh)"/>
+<path d="M470,250 H750 Q760,250 760,260 V290 H460 V260 Q460,250 470,250 Z" fill="#b87a16"/>
+<text x="472" y="276" font-size="14" font-weight="700" fill="#ffffff">观测记录</text>
+<text x="748" y="276" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">observation</text>
+<rect x="469" y="296" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="481" y="307.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="500" y="307" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="750" y="307" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="500" y="326" font-size="11.6" font-weight="600" fill="#243630">obs_no</text>
+<text x="750" y="326" text-anchor="end" font-size="10.3" fill="#7d8f87">观测编号（唯一）</text>
+<rect x="469" y="334" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="481" y="345.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="500" y="345" font-size="11.6" font-weight="600" fill="#243630">user_id</text>
+<text x="750" y="345" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<rect x="469" y="353" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="481" y="364.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="500" y="364" font-size="11.6" font-weight="600" fill="#243630">species_id</text>
+<text x="750" y="364" text-anchor="end" font-size="10.3" fill="#7d8f87">→ species.id（审核确认）</text>
+<rect x="469" y="372" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="481" y="383.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="500" y="383" font-size="11.6" font-weight="600" fill="#243630">region_id</text>
+<text x="750" y="383" text-anchor="end" font-size="10.3" fill="#7d8f87">→ region.id</text>
+<text x="500" y="402" font-size="11.6" font-weight="600" fill="#243630">proposed_name</text>
+<text x="750" y="402" text-anchor="end" font-size="10.3" fill="#7d8f87">上报物种名</text>
+<text x="500" y="421" font-size="11.6" font-weight="600" fill="#243630">category</text>
+<text x="750" y="421" text-anchor="end" font-size="10.3" fill="#7d8f87">类群</text>
+<text x="500" y="440" font-size="11.6" font-weight="600" fill="#243630">count</text>
+<text x="750" y="440" text-anchor="end" font-size="10.3" fill="#7d8f87">数量</text>
+<text x="500" y="459" font-size="11.6" font-weight="600" fill="#243630">observed_at</text>
+<text x="750" y="459" text-anchor="end" font-size="10.3" fill="#7d8f87">观察时间</text>
+<text x="500" y="478" font-size="11.6" font-weight="600" fill="#243630">habitat / weather</text>
+<text x="750" y="478" text-anchor="end" font-size="10.3" fill="#7d8f87">生境 / 天气</text>
+<text x="500" y="497" font-size="11.6" font-weight="600" fill="#243630">description</text>
+<text x="750" y="497" text-anchor="end" font-size="10.3" fill="#7d8f87">观测描述</text>
+<text x="500" y="516" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="750" y="516" text-anchor="end" font-size="10.3" fill="#7d8f87">PENDING/APPROVED/REJECTED</text>
+<text x="500" y="535" font-size="11.6" font-weight="600" fill="#243630">risk_level / ai_confidence</text>
+<text x="750" y="535" text-anchor="end" font-size="10.3" fill="#7d8f87">风险 / 置信度</text>
+<text x="500" y="554" font-size="11.6" font-weight="600" fill="#243630">ai_candidates / reject_reason</text>
+<text x="750" y="554" text-anchor="end" font-size="10.3" fill="#7d8f87">AI 候选 / 驳回理由</text>
+<rect x="460" y="610" width="300" height="204" rx="10" fill="#ffffff" stroke="#b87a16" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M470,610 H750 Q760,610 760,620 V650 H460 V620 Q460,610 470,610 Z" fill="#b87a16"/>
+<text x="472" y="636" font-size="14" font-weight="700" fill="#ffffff">观测活动</text>
+<text x="748" y="636" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">activity</text>
+<rect x="469" y="656" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="481" y="667.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="500" y="667" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="750" y="667" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<text x="500" y="686" font-size="11.6" font-weight="600" fill="#243630">title</text>
+<text x="750" y="686" text-anchor="end" font-size="10.3" fill="#7d8f87">活动标题</text>
+<rect x="469" y="694" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="481" y="705.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="500" y="705" font-size="11.6" font-weight="600" fill="#243630">region_id</text>
+<text x="750" y="705" text-anchor="end" font-size="10.3" fill="#7d8f87">→ region.id</text>
+<text x="500" y="724" font-size="11.6" font-weight="600" fill="#243630">start_time / end_time</text>
+<text x="750" y="724" text-anchor="end" font-size="10.3" fill="#7d8f87">起止时间</text>
+<text x="500" y="743" font-size="11.6" font-weight="600" fill="#243630">signup_deadline</text>
+<text x="750" y="743" text-anchor="end" font-size="10.3" fill="#7d8f87">报名截止</text>
+<text x="500" y="762" font-size="11.6" font-weight="600" fill="#243630">quota / points</text>
+<text x="750" y="762" text-anchor="end" font-size="10.3" fill="#7d8f87">名额 / 奖励积分</text>
+<text x="500" y="781" font-size="11.6" font-weight="600" fill="#243630">organizer</text>
+<text x="750" y="781" text-anchor="end" font-size="10.3" fill="#7d8f87">主办方</text>
+<text x="500" y="800" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="750" y="800" text-anchor="end" font-size="10.3" fill="#7d8f87">DRAFT/SIGNUP/ONGOING/FINISHED</text>
+<rect x="460" y="880" width="300" height="166" rx="10" fill="#ffffff" stroke="#6b4fa3" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M470,880 H750 Q760,880 760,890 V920 H460 V890 Q460,880 470,880 Z" fill="#6b4fa3"/>
+<text x="472" y="906" font-size="14" font-weight="700" fill="#ffffff">AI 调用日志</text>
+<text x="748" y="906" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">ai_log</text>
+<rect x="469" y="926" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="481" y="937.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="500" y="937" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="750" y="937" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="469" y="945" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="481" y="956.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="500" y="956" font-size="11.6" font-weight="600" fill="#243630">user_id</text>
+<text x="750" y="956" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<text x="500" y="975" font-size="11.6" font-weight="600" fill="#243630">scene / model</text>
+<text x="750" y="975" text-anchor="end" font-size="10.3" fill="#7d8f87">场景 / 模型</text>
+<text x="500" y="994" font-size="11.6" font-weight="600" fill="#243630">top1_name / top1_species_id</text>
+<text x="750" y="994" text-anchor="end" font-size="10.3" fill="#7d8f87">识别首选</text>
+<text x="500" y="1013" font-size="11.6" font-weight="600" fill="#243630">confidence</text>
+<text x="750" y="1013" text-anchor="end" font-size="10.3" fill="#7d8f87">置信度</text>
+<text x="500" y="1032" font-size="11.6" font-weight="600" fill="#243630">cost_ms / success</text>
+<text x="750" y="1032" text-anchor="end" font-size="10.3" fill="#7d8f87">耗时 / 是否成功</text>
+<rect x="880" y="50" width="320" height="166" rx="10" fill="#ffffff" stroke="#1f7a5a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M890,50 H1190 Q1200,50 1200,60 V90 H880 V60 Q880,50 890,50 Z" fill="#1f7a5a"/>
+<text x="892" y="76" font-size="14" font-weight="700" fill="#ffffff">观测图片</text>
+<text x="1188" y="76" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">observation_image</text>
+<rect x="889" y="96" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="901" y="107.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="920" y="107" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="1190" y="107" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="889" y="115" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="126.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="126" font-size="11.6" font-weight="600" fill="#243630">observation_id</text>
+<text x="1190" y="126" text-anchor="end" font-size="10.3" fill="#7d8f87">→ observation.id</text>
+<text x="920" y="145" font-size="11.6" font-weight="600" fill="#243630">url</text>
+<text x="1190" y="145" text-anchor="end" font-size="10.3" fill="#7d8f87">相对路径</text>
+<text x="920" y="164" font-size="11.6" font-weight="600" fill="#243630">original_name</text>
+<text x="1190" y="164" text-anchor="end" font-size="10.3" fill="#7d8f87">原文件名</text>
+<text x="920" y="183" font-size="11.6" font-weight="600" fill="#243630">size_kb / width / height</text>
+<text x="1190" y="183" text-anchor="end" font-size="10.3" fill="#7d8f87">大小与尺寸</text>
+<text x="920" y="202" font-size="11.6" font-weight="600" fill="#243630">md5</text>
+<text x="1190" y="202" text-anchor="end" font-size="10.3" fill="#7d8f87">内容 MD5（去重）</text>
+<rect x="880" y="250" width="320" height="185" rx="10" fill="#ffffff" stroke="#2b6f8a" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M890,250 H1190 Q1200,250 1200,260 V290 H880 V260 Q880,250 890,250 Z" fill="#2b6f8a"/>
+<text x="892" y="276" font-size="14" font-weight="700" fill="#ffffff">审核轨迹</text>
+<text x="1188" y="276" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">audit_log</text>
+<rect x="889" y="296" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="901" y="307.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="920" y="307" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="1190" y="307" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="889" y="315" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="326.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="326" font-size="11.6" font-weight="600" fill="#243630">observation_id</text>
+<text x="1190" y="326" text-anchor="end" font-size="10.3" fill="#7d8f87">→ observation.id</text>
+<rect x="889" y="334" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="345.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="345" font-size="11.6" font-weight="600" fill="#243630">auditor_id</text>
+<text x="1190" y="345" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<text x="920" y="364" font-size="11.6" font-weight="600" fill="#243630">action</text>
+<text x="1190" y="364" text-anchor="end" font-size="10.3" fill="#7d8f87">APPROVE / REJECT</text>
+<text x="920" y="383" font-size="11.6" font-weight="600" fill="#243630">from_status / to_status</text>
+<text x="1190" y="383" text-anchor="end" font-size="10.3" fill="#7d8f87">状态流转</text>
+<text x="920" y="402" font-size="11.6" font-weight="600" fill="#243630">remark</text>
+<text x="1190" y="402" text-anchor="end" font-size="10.3" fill="#7d8f87">审核意见 / 驳回理由</text>
+<text x="920" y="421" font-size="11.6" font-weight="600" fill="#243630">create_time</text>
+<text x="1190" y="421" text-anchor="end" font-size="10.3" fill="#7d8f87">审核时间</text>
+<rect x="880" y="480" width="320" height="166" rx="10" fill="#ffffff" stroke="#b87a16" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M890,480 H1190 Q1200,480 1200,490 V520 H880 V490 Q880,480 890,480 Z" fill="#b87a16"/>
+<text x="892" y="506" font-size="14" font-weight="700" fill="#ffffff">活动报名</text>
+<text x="1188" y="506" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">activity_signup</text>
+<rect x="889" y="526" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="901" y="537.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="920" y="537" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="1190" y="537" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="889" y="545" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="556.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="556" font-size="11.6" font-weight="600" fill="#243630">activity_id</text>
+<text x="1190" y="556" text-anchor="end" font-size="10.3" fill="#7d8f87">→ activity.id</text>
+<rect x="889" y="564" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="575.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="575" font-size="11.6" font-weight="600" fill="#243630">user_id</text>
+<text x="1190" y="575" text-anchor="end" font-size="10.3" fill="#7d8f87">→ sys_user.id</text>
+<text x="920" y="594" font-size="11.6" font-weight="600" fill="#243630">remark</text>
+<text x="1190" y="594" text-anchor="end" font-size="10.3" fill="#7d8f87">报名备注</text>
+<text x="920" y="613" font-size="11.6" font-weight="600" fill="#243630">status</text>
+<text x="1190" y="613" text-anchor="end" font-size="10.3" fill="#7d8f87">0 取消 / 1 已报名 / 2 已签到</text>
+<text x="920" y="632" font-size="11.6" font-weight="600" fill="#243630">signup_time</text>
+<text x="1190" y="632" text-anchor="end" font-size="10.3" fill="#7d8f87">报名时间</text>
+<rect x="880" y="690" width="320" height="166" rx="10" fill="#ffffff" stroke="#6b4fa3" stroke-width="1.4" filter="url(#sh)"/>
+<path d="M890,690 H1190 Q1200,690 1200,700 V730 H880 V700 Q880,690 890,690 Z" fill="#6b4fa3"/>
+<text x="892" y="716" font-size="14" font-weight="700" fill="#ffffff">问答消息</text>
+<text x="1188" y="716" text-anchor="end" font-size="11.5" fill="#ffffff" opacity="0.86">chat_message</text>
+<rect x="889" y="736" width="24" height="15" rx="4" fill="#fdf1d6" stroke="#d9a53a" stroke-width="0.8"/>
+<text x="901" y="747.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94650f">PK</text>
+<text x="920" y="747" font-size="11.6" font-weight="600" fill="#243630">id</text>
+<text x="1190" y="747" text-anchor="end" font-size="10.3" fill="#7d8f87">bigint</text>
+<rect x="889" y="755" width="24" height="15" rx="4" fill="#e3effa" stroke="#7fa9cc" stroke-width="0.8"/>
+<text x="901" y="766.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b5f8c">FK</text>
+<text x="920" y="766" font-size="11.6" font-weight="600" fill="#243630">session_id</text>
+<text x="1190" y="766" text-anchor="end" font-size="10.3" fill="#7d8f87">→ chat_session.id</text>
+<text x="920" y="785" font-size="11.6" font-weight="600" fill="#243630">role</text>
+<text x="1190" y="785" text-anchor="end" font-size="10.3" fill="#7d8f87">user / assistant</text>
+<text x="920" y="804" font-size="11.6" font-weight="600" fill="#243630">content</text>
+<text x="1190" y="804" text-anchor="end" font-size="10.3" fill="#7d8f87">消息内容</text>
+<text x="920" y="823" font-size="11.6" font-weight="600" fill="#243630">feedback</text>
+<text x="1190" y="823" text-anchor="end" font-size="10.3" fill="#7d8f87">-1 踩 / 0 无 / 1 赞</text>
+<text x="920" y="842" font-size="11.6" font-weight="600" fill="#243630">create_time</text>
+<text x="1190" y="842" text-anchor="end" font-size="10.3" fill="#7d8f87">发送时间</text>
+<path d="M330 140 L396 140 L396 300 L460 300" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="388" y="277" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="392" y="290" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M610 216 L610 250" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="618" y="227" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="622" y="240" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M330 360 L460 360" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="368" y="337" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="372" y="350" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M760 300 L826 300 L826 130 L880 130" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="774" y="277" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="778" y="290" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M760 420 L850 420 L850 340 L880 340" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="766" y="397" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="770" y="410" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M190 490 L190 546" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="196" y="511" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="200" y="524" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M330 472 L350 472 L350 592 L880 592" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="556" y="572" width="65.6" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="560" y="585" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N 报名</text>
+<path d="M760 660 L840 660 L840 500 L880 500" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="768" y="637" width="65.6" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="772" y="650" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N 签到</text>
+<path d="M330 1062 L845 1062 L845 770 L880 770" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="776" y="1039" width="44.0" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="780" y="1052" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N</text>
+<path d="M60 470 L34 470 L34 1000 L60 1000" fill="none" stroke="#6f8b7f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="10" y="693" width="65.6" height="18" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="12" transform="rotate(-90 12 706)" text-anchor="middle" y="706" font-size="11.5" font-weight="700" fill="#3f5a4e">1 : N 会话</text>
+<rect x="40" y="1096" width="1160" height="82" rx="10" fill="#f7faf8" stroke="#d7e6de"/>
+<text x="62" y="1120" font-size="11" fill="#4a5c55">1. 全库共 17 张业务表（utf8mb4），图中列出 14 张核心实体表；</text>
+<text x="62" y="1138" font-size="11" fill="#4a5c55">   矩形内为关键属性，PK 为主键、FK 为外键，连线标注 1 : N 基数。</text>
+<text x="62" y="1156" font-size="11" fill="#4a5c55">2. 其余 4 张表：species_favorite（物种收藏）、login_log（登录日志）、</text>
+<text x="62" y="1174" font-size="11" fill="#4a5c55">   oper_log（操作日志）、sys_dict（数据字典）。</text>
+<text x="640" y="1120" font-size="11" fill="#4a5c55">3. 图中从略的外键：audit_log.auditor_id → sys_user.id；ai_log.user_id、</text>
+<text x="640" y="1138" font-size="11" fill="#4a5c55">   ai_log.top1_species_id 分别指向 sys_user 与 species。</text>
+<text x="640" y="1156" font-size="11" fill="#4a5c55">4. 审核前 observation 保存上报名称 proposed_name，通过后写入 species_id；</text>
+<text x="640" y="1174" font-size="11" fill="#4a5c55">   status ∈ {PENDING, APPROVED, REJECTED}。</text>
+</svg>

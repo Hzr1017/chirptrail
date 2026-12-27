@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <filter id="sh" x="-5%" y="-6%" width="110%" height="116%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#123b2e" flood-opacity="0.10"/></filter>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5f7c70"/></marker>
+    <marker id="arB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2b6f8a"/></marker>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b87a16"/></marker>
+  </defs>
+  <rect width="1240" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="1240" height="6" fill="#1f7a5a"/>
+  <text x="620" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#123b2e" letter-spacing="1">系统部署图（单机部署 · 开发与答辩演示环境）</text>
+
+  <!-- 客户端 -->
+  <rect x="50" y="110" width="250" height="300" rx="14" fill="#f5faf7" stroke="#bfe0d0" stroke-width="1.6"/>
+  <text x="175" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#17604a">客户端</text>
+  <rect x="72" y="160" width="206" height="100" rx="10" fill="#ffffff" stroke="#cfe6da" filter="url(#sh)"/>
+  <rect x="150" y="170" width="50" height="34" rx="4" fill="#e6f4ed" stroke="#9fc9b6"/>
+  <rect x="88" y="210" width="174" height="8" rx="3" fill="#cfe6da"/>
+  <text x="175" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#23372f">PC 浏览器（Chrome / Edge）</text>
+  <text x="175" y="254" text-anchor="middle" font-size="11" fill="#6b7c75">访问 http://服务器:8080/</text>
+
+  <rect x="72" y="284" width="206" height="106" rx="10" fill="#ffffff" stroke="#cfe6da" filter="url(#sh)"/>
+  <rect x="154" y="292" width="42" height="58" rx="7" fill="#e6f4ed" stroke="#9fc9b6"/>
+  <text x="175" y="342" text-anchor="middle" font-size="8.5" fill="#4a5c55">H5</text>
+  <text x="175" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#23372f">手机浏览器（移动端 H5）</text>
+  <text x="175" y="382" text-anchor="middle" font-size="11" fill="#6b7c75">访问 http://服务器:8080/m/</text>
+
+  <!-- 应用服务器节点 -->
+  <rect x="390" y="92" width="470" height="420" rx="16" fill="#fbfaf5" stroke="#d9c28f" stroke-width="1.8" filter="url(#sh)"/>
+  <rect x="390" y="92" width="470" height="40" rx="16" fill="#b87a16"/>
+  <rect x="390" y="118" width="470" height="14" fill="#b87a16"/>
+  <text x="625" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">«application server» Tomcat 9.0.125 · JDK 17（端口 8080）</text>
+
+  <rect x="416" y="152" width="418" height="118" rx="10" fill="#ffffff" stroke="#d9c28f"/>
+  <text x="434" y="178" font-size="13.5" font-weight="700" fill="#6d4a10">虫鸣鸟迹 Web 应用（webapps/ROOT）</text>
+  <text x="434" y="202" font-size="11.8" fill="#4a5c55">• /api/* → ApiServlet（111 条路由）+ AuthFilter（JWT 校验）</text>
+  <text x="434" y="223" font-size="11.8" fill="#4a5c55">• / → PC 端静态资源（Vue 构建产物 dist）</text>
+  <text x="434" y="244" font-size="11.8" fill="#4a5c55">• /m/ → 移动端 H5 静态资源（Hash 路由）</text>
+  <text x="434" y="263" font-size="11.8" fill="#4a5c55">• /uploads/* → MediaServlet 读取观测图片</text>
+
+  <rect x="416" y="288" width="418" height="80" rx="10" fill="#ffffff" stroke="#d9c28f" stroke-dasharray="5 4"/>
+  <text x="434" y="314" font-size="13.5" font-weight="700" fill="#6d4a10">应用内嵌：ONNX Runtime 1.18 + MobileNetV2 模型</text>
+  <text x="434" y="337" font-size="11.8" fill="#4a5c55">进程内推理（约 140~400 ms/张），输出 ImageNet 概率并映射到图鉴物种</text>
+  <text x="434" y="356" font-size="11.8" fill="#4a5c55">模型文件：E:/tools/mobilenetv2.onnx · 标签：imagenet_classes.txt</text>
+
+  <rect x="416" y="384" width="418" height="104" rx="10" fill="#ffffff" stroke="#d9c28f"/>
+  <text x="434" y="410" font-size="13.5" font-weight="700" fill="#6d4a10">lib 依赖</text>
+  <text x="434" y="434" font-size="11.8" fill="#4a5c55">mysql-connector-j-8.4.0 · gson-2.11.0 · jbcrypt-0.4</text>
+  <text x="434" y="455" font-size="11.8" fill="#4a5c55">onnxruntime-1.18.0 · servlet-api（Tomcat 提供）</text>
+  <text x="434" y="476" font-size="11.8" fill="#4a5c55">配置：WEB-INF/classes/application.properties · 日志：java.util.logging</text>
+
+  <!-- MySQL -->
+  <rect x="930" y="100" width="250" height="108" rx="14" fill="#eef7f2" stroke="#1f7a5a" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="950" y="128" font-size="14.5" font-weight="700" fill="#14483a">MySQL 8.4.9（端口 3306）</text>
+  <text x="950" y="152" font-size="11.8" fill="#4a5c55">数据库：chirptrail · utf8mb4</text>
+  <text x="950" y="172" font-size="11.8" fill="#4a5c55">17 张业务表 · 索引 · 事务</text>
+  <text x="950" y="192" font-size="11.8" fill="#4a5c55">账号：root（本地免密，仅演示）</text>
+
+  <!-- Ollama -->
+  <rect x="930" y="248" width="250" height="104" rx="14" fill="#fff8ec" stroke="#b87a16" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="950" y="276" font-size="14.5" font-weight="700" fill="#6d4a10">Ollama 本地大模型服务</text>
+  <text x="950" y="300" font-size="11.8" fill="#4a5c55">监听 127.0.0.1:11434</text>
+  <text x="950" y="320" font-size="11.8" fill="#4a5c55">模型：qwen3.5-9b:latest</text>
+  <text x="950" y="340" font-size="11.8" fill="#4a5c55">接口：/api/chat（think:false）</text>
+
+  <!-- 文件存储 -->
+  <rect x="930" y="392" width="250" height="110" rx="14" fill="#f4f7f5" stroke="#4b5d56" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="950" y="420" font-size="14.5" font-weight="700" fill="#2e4039">文件存储目录</text>
+  <text x="950" y="444" font-size="11.8" fill="#4a5c55">E:/chirptrail-data/uploads/</text>
+  <text x="950" y="464" font-size="11.8" fill="#4a5c55">species/ obs/ activity/ avatar/</text>
+  <text x="950" y="484" font-size="11.8" fill="#4a5c55">约 1,200 张演示图片（本地校验）</text>
+
+  <!-- 连线 -->
+  <path d="M300 200 H388" stroke="#5f7c70" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="344" y="190" text-anchor="middle" font-size="11" fill="#4a5c55">HTTP</text>
+  <text x="344" y="216" text-anchor="middle" font-size="10.5" fill="#7d938a">JSON / 图片</text>
+
+  <path d="M860 150 H928" stroke="#2b6f8a" stroke-width="2.2" marker-end="url(#arB)"/>
+  <text x="894" y="140" text-anchor="middle" font-size="11" fill="#2b6f8a">JDBC</text>
+  <text x="894" y="166" text-anchor="middle" font-size="10.5" fill="#7d938a">3306</text>
+
+  <path d="M860 300 H928" stroke="#b87a16" stroke-width="2.2" marker-end="url(#arG)"/>
+  <text x="894" y="290" text-anchor="middle" font-size="11" fill="#8a5f14">HTTP</text>
+  <text x="894" y="316" text-anchor="middle" font-size="10.5" fill="#7d938a">11434</text>
+
+  <path d="M860 448 H928" stroke="#5f7c70" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text x="894" y="438" text-anchor="middle" font-size="11" fill="#4a5c55">NIO</text>
+  <text x="894" y="464" text-anchor="middle" font-size="10.5" fill="#7d938a">读写图片</text>
+
+  <!-- 底部说明 -->
+  <rect x="50" y="536" width="1130" height="42" rx="10" fill="#f6faf8" stroke="#d7e6de"/>
+  <text x="70" y="562" font-size="12" fill="#4a5c55">部署说明：执行 deploy.sh 完成「编译后端 → 重建 ROOT → 拷贝 PC 与移动端产物」；启动前需保证 MySQL（3306）与 Ollama（11434）已运行；数据库脚本见 sql/ 目录。</text>
+</svg>
