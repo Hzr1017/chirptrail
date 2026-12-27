@@ -400,16 +400,24 @@ public class Launcher {
     }
 
     static String lanIp() {
+        String[] virtKeys = {"vmware", "virtual", "vethernet", "hyper-v", "tap", "radmin", "bluetooth", "loopback", "docker", "wsl", "vpn", "teredo", "isatap"};
         try {
+            String fallback = null;
             Enumeration<NetworkInterface> nis = NetworkInterface.getNetworkInterfaces();
             while (nis.hasMoreElements()) {
                 NetworkInterface ni = nis.nextElement();
                 if (!ni.isUp() || ni.isLoopback()) continue;
+                String name = (ni.getName() + " " + ni.getDisplayName()).toLowerCase();
+                boolean virt = false;
+                for (String k : virtKeys) if (name.contains(k)) { virt = true; break; }
                 for (Enumeration<InetAddress> as = ni.getInetAddresses(); as.hasMoreElements(); ) {
                     InetAddress a = as.nextElement();
-                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) return a.getHostAddress();
+                    if (!(a instanceof Inet4Address) || !a.isSiteLocalAddress()) continue;
+                    if (!virt) return a.getHostAddress();
+                    if (fallback == null) fallback = a.getHostAddress();
                 }
             }
+            return fallback;
         } catch (Exception ignored) { }
         return null;
     }
@@ -621,7 +629,7 @@ public class Launcher {
         JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         row1.setOpaque(false);
         row1.setAlignmentX(Component.LEFT_ALIGNMENT);
-        RButton startAll = btn("▶  一键启动全部服务", new Color(0x1F, 0x7A, 0x5A), Color.WHITE, GREEN_DARK, 340, 48, 15.5f);
+        RButton startAll = btn("一键启动全部服务", new Color(0x1F, 0x7A, 0x5A), Color.WHITE, GREEN_DARK, 340, 48, 15.5f);
         RButton stopAll = btn("一键停止", null, TEXT, null);
         stopAll.setPreferredSize(new Dimension(130, 48));
         stopAll.setMaximumSize(new Dimension(130, 48));
@@ -727,7 +735,7 @@ public class Launcher {
                 } finally {
                     SwingUtilities.invokeLater(() -> {
                         startAll.setEnabled(true);
-                        startAll.setText("▶  一键启动全部服务");
+                        startAll.setText("一键启动全部服务");
                     });
                 }
             }, "start-all").start();
