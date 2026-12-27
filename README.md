@@ -38,6 +38,7 @@ chirptrail/
 ├── mobile/          移动端 H5（Vue3 + Vant4，18 个文件 / 2104 行）
 ├── sql/             schema.sql（建库建表）、data.sql（基础数据）、patch_images.sql（图片回写）
 ├── deploy/          deploy.sh 一键编译并部署到 Tomcat
+├── launcher/        桌面启动器（Swing + jpackage，Windows exe）与安卓客户端（WebView 壳，APK 构建脚本）
 ├── docs/            diagrams 设计图（6 张）、screenshots 界面截图（PC 19 张 + 移动端 11 张）、接口冒烟脚本、截图脚本
 └── README.md
 ```
@@ -105,6 +106,12 @@ cd mobile && npm install && npm run build
 | `guocy` | USER | 郭城煜，观测员 |
 
 `application.properties` 中 `app.demo-mode=true` 时，登录页还提供“一键体验账号”入口（`POST /api/auth/demo-login {role}`），便于答辩演示；正式环境请置为 `false`。
+
+### 4.6 桌面启动器与安卓客户端
+
+- **桌面启动器**：`launcher/src/Launcher.java`（Java Swing，单文件），执行 `bash launcher/build_win.sh` 由 JDK 17 自带的 jpackage 生成免安装应用镜像 `launcher/dist/out/虫鸣鸟迹/`（含 `虫鸣鸟迹.exe`、内置 Java 运行时、`sql/` 脚本、`launcher.properties` 与《使用说明》）。双击后显示控制面板：实时检测并一键启停 MySQL / Ollama / Tomcat，一键打开 PC 端、移动端 H5 与数据大屏，环境自检，初始化数据库，修改各软件路径与数据库账号密码，创建桌面快捷方式；底部显示供手机使用的局域网地址。无界面自检：`虫鸣鸟迹.exe --check`；一次性启动并退出的脚本模式：`虫鸣鸟迹.exe --start-all`。
+- **安卓客户端**：`launcher/android/`（系统 WebView 承载 `/m/` 的轻量原生壳），执行 `bash launcher/android/build_apk.sh` 仅借助 Android SDK build-tools 34（aapt2、javac、d8、zipalign、apksigner，无需 Gradle）产出已签名 APK `launcher/android/out/chirptrail-android-v1.0.0.apk`，支持 Android 7.0 及以上。首次启动输入启动器底部显示的地址（如 `192.168.1.100:8080`）后自动记住；支持图片选择上传、返回键回退与连接失败提示。
+- 重新打包所需环境：JDK 17（含 jpackage）、Android SDK `build-tools;34.0.0` 与 `platforms;android-34`（本机安装于 `E:/android-sdk`）。
 
 ## 5. 代码结构说明
 

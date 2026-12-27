@@ -25,3 +25,9 @@ __pycache__/
 
 # 报告生成工作目录（模板派生中间文件，不纳入源码仓库）
 report/
+
+# 启动器与安卓客户端的构建产物（源码在 launcher/，产物随交付包发布）
+build/
+out/
+*.idsig
+*.keystore
