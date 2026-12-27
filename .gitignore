@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.class
+*.jar
+!docs/libs/.gitkeep
+
+# 日志与临时文件
+*.log
+logs/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# 本地环境文件（含密钥，不入库）
+.env
+.env.*
+server/src/main/resources/local.properties
+
+# 截图脚本临时产物
+docs/screenshots/tmp/
+__pycache__/
+*.pyc
+
+# 报告生成工作目录（模板派生中间文件，不纳入源码仓库）
+report/
