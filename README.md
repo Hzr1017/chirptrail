@@ -33,7 +33,7 @@
 
 ```
 chirptrail/
-├── server/          后端源码（Java，72 个文件 / 5754 行）
+├── server/          后端源码（Java，73 个文件 / 5805 行）
 ├── web/             PC 管理端 + 数据大屏（Vue3，30 个文件 / 5427 行）
 ├── mobile/          移动端 H5（Vue3 + Vant4，18 个文件 / 2104 行）
 ├── sql/             schema.sql（建库建表）、data.sql（基础数据）、patch_images.sql（图片回写）
@@ -113,7 +113,7 @@ cd mobile && npm install && npm run build
 | 包 | 说明 |
 | --- | --- |
 | `framework` | `Router`（路由注册、`{id}` 路径变量、角色声明、写操作日志标记）、`Ctx`（请求参数解析与 JSON 输出） |
-| `web` | `ApiServlet`（前端控制器：路由匹配、401/403/404、异常转换、操作日志）、`AuthFilter`（JWT 解析 → ThreadLocal）、`MediaServlet`（图片只读访问）、`Routes`（111 条路由集中注册）、`AppListener`（启动初始化连接池、模型与配置） |
+| `web` | `ApiServlet`（前端控制器：路由匹配、401/403/404、异常转换、操作日志）、`AuthFilter`（JWT 解析 → ThreadLocal）、`SpaFallbackFilter`（history 路由深层链接回退到 index.html，返回 200）、`MediaServlet`（图片只读访问）、`Routes`（111 条路由集中注册）、`AppListener`（启动初始化连接池、模型与配置） |
 | `common` | `Result`、`PageResult`、`BizException`、`JwtUtil`（HS256 + 黑名单）、`UserContext`、`Validate`、`StrUtil`、`JsonUtil`、`Metrics` |
 | `config` | `AppConfig`（配置加载 + 环境变量覆盖）、`Db`（手写连接池、参数化查询、事务 `tx`） |
 | `ai` | `ImageClassifier`（MobileNetV2 推理：缩放 256 → 裁剪 224 → 归一化 → Softmax → TopK）、`LlmClient`（Ollama / OpenAI 双协议适配） |
