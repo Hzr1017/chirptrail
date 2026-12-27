@@ -1,0 +1,61 @@
+====================================================================================================
+虫鸣鸟迹 API 冒烟测试  base = http://127.0.0.1:8080
+====================================================================================================
+PASS | 公共配置 | http 200 | code 200 | 71 ms | 操作成功 | site=虫鸣鸟迹 demo=True model=qwen3.5-9b:latest
+PASS | 公开公告列表 | http 200 | code 200 | 2 ms | 操作成功 | count=5
+PASS | 图形验证码 | http 200 | code 200 | 13 ms | 操作成功 | id=e0f0bdfe7b744299 imgLen=3206
+PASS | 未登录访问受保护接口 -> 401 | http 401 | code 401 | 2 ms | 请先登录后再操作 | 
+PASS | 不存在的接口 -> 404 | http 404 | code 404 | 1 ms | 接口不存在：GET /api/not-exists | 
+PASS | 三种角色演示登录 | admin=黄志锐 expert=魏东篱 user=项泓泽 | USER
+PASS | 当前用户信息 | http 200 | code 200 | 2 ms | 操作成功 | nickname=项泓泽 role=USER points=376
+PASS | 普通用户访问审核队列 -> 403 | http 403 | code 403 | 1 ms | 当前账号无权限访问该资源 | 
+PASS | 普通用户访问监控接口 -> 403 | http 403 | code 403 | 2 ms | 当前账号无权限访问该资源 | 
+PASS | 普通用户访问用户管理 -> 403 | http 403 | code 403 | 1 ms | 当前账号无权限访问该资源 | 
+PASS | 系统信息 | http 200 | code 200 | 2 ms | 操作成功 | version=1.0.0 routes=111 llm=qwen3.5-9b:latest vision=True
+PASS | 大屏聚合数据 | http 200 | code 200 | 43 ms | 操作成功 | keys=overview,trend,category,region,status,topSpecies,topUsers,hourDist,recent,aiAcc,auditorRank,serverTime topSpecies=10
+PASS | 系统监控 | http 200 | code 200 | 1 ms | 操作成功 | used=43MB/4030MB requests=190 aiCalls=0
+PASS | 月度趋势 | http 200 | code 200 | 4 ms | 操作成功 | months=12 total=1860
+PASS | 类群分布 | http 200 | code 200 | 4 ms | 操作成功 | 昆虫=975(通过784) ; 植物=395(通过333) ; 鸟类=360(通过293) ; 真菌=68(通过60) ; 两栖爬行=62(通过42)
+PASS | 区域分布 | http 200 | code 200 | 26 ms | 操作成功 | 后山步道区=17.8% ; 中心草坪区=17.6% ; 图书馆花园区=16.3%
+PASS | 热门物种 | http 200 | code 200 | 4 ms | 操作成功 | 星天牛(58) ; 蓝纹蟌(54) ; 中华蜜蜂(50) ; 曲纹紫灰蝶(48) ; 矍眼蝶(47)
+PASS | 积分排行榜 | http 200 | code 200 | 5 ms | 操作成功 | 时安(673) ; 林深(617) ; 云舒(596) ; 栖迟(581) ; 微澜(575)
+PASS | 区域列表 | http 200 | code 200 | 3 ms | 操作成功 | count=6
+PASS | 物种分页 | http 200 | code 200 | 3 ms | 操作成功 | total=9 first=喜鹊
+PASS | 物种详情 | http 200 | code 200 | 9 ms | 操作成功 | name=菜粉蝶 favorited=False obs=4
+PASS | 类群统计 | http 200 | code 200 | 3 ms | 操作成功 | 昆虫=18 ; 鸟类=9 ; 植物=11 ; 两栖爬行=4 ; 真菌=5
+PASS | 观测审核列表 | http 200 | code 200 | 4 ms | 操作成功 | total=111
+PASS | 观测队列(待审) | http 200 | code 200 | 3 ms | 操作成功 | total=111 first=白头鹎
+PASS | 我的观测 | http 200 | code 200 | 2 ms | 操作成功 | total=45
+PASS | 我的观测统计 | http 200 | code 200 | 4 ms | 操作成功 | {"total": 45, "approved": 37, "pending": 2, "rejected": 6, "points": 376}
+PASS | 最新通过观测 | http 200 | code 200 | 4 ms | 操作成功 | count=5
+PASS | 审核日志 | http 200 | code 200 | 4 ms | 操作成功 | total=437
+PASS | CSV 导出 | http 200 | code 200 | 57 ms | OK | rows=1512
+PASS | 模型连通性自检 | http 200 | code 200 | 408 ms | 操作成功 | ok=True reply=正常 costMs=405 vision=True
+PASS | 每日小贴士 | http 200 | code 200 | 1 ms | 操作成功 | 寒冬腊月，留意校园柏树积雪与梅花初绽的静谧之美。
+PASS | AI 调用统计 | http 200 | code 200 | 6 ms | 操作成功 | total=1437 successRate=97.7 fallbackRate=2.3 chatAnswers=10
+PASS | AI 调用日志 | http 200 | code 200 | 7 ms | 操作成功 | total=1437
+PASS | 物种科普简介(大模型) | http 200 | code 200 | 3201 ms | 操作成功 | fallback=False costMs=3193 intro=None
+PASS | 描述润色(大模型) | http 200 | code 200 | 884 ms | 操作成功 | fallback=False text={'content': '于 15 时 30 分在草坪处观测到一只白色蝴蝶（类群：昆虫），该个体在草地上持续飞行。', 'fallback': False, '
+PASS | 审核辅助建议(大模型) #37 | http 200 | code 200 | 2686 ms | 操作成功 | suggestion=MANUAL risk=中 fallback=False costMs=2678
+PASS | AI 问答(物种检索增强) | http 200 | code 200 | 2820 ms | 操作成功 | session=10 costMs=2789 fallback=False refs=菜粉蝶 reply=菜粉蝶体色纯白，翅展时前翅近基部有两条明显的黑色横纹，雄蝶翅面多尘，雌蝶则略显灰黄。它们常成群活动于菜地、花坛边缘，成虫喜访十字花科植物，幼
+PASS | 会话列表 | http 200 | code 200 | 2 ms | 操作成功 | count=7
+PASS | 会话消息 | http 200 | code 200 | 3 ms | 操作成功 | count=2
+PASS | AI 问答(AI 使用指引) | http 200 | code 200 | 3408 ms | 操作成功 | costMs=3381 fallback=False reply=同学们好！提交观测记录很简单：打开平台，选择“我的观测”，上传照片并填写地点、时间、物种名称即可发布。  **积分获取**：每条有效记录发布
+PASS | 生态洞察周报(大模型) | http 200 | code 200 | 3355 ms | 操作成功 | fallback=False costMs=3335 len=216 head=本周观测累计 1860 条，审核通过率 86.4%，整体数据表现稳健。昆虫类群占据绝对主导，其中星天
+PASS | 用户分页 | http 200 | code 200 | 3 ms | 操作成功 | total=35
+PASS | 公告管理分页 | http 200 | code 200 | 2 ms | 操作成功 | total=6
+PASS | 活动分页 | http 200 | code 200 | 3 ms | 操作成功 | total=6
+PASS | 活动列表(移动端) | http 200 | code 200 | 2 ms | 操作成功 | count=6
+PASS | 活动详情 | http 200 | code 200 | 4 ms | 操作成功 | title=真菌观察：雨后的森林分解者 mySignup=0 signed=14
+PASS | 字典分页 | http 200 | code 200 | 2 ms | 操作成功 | total=20
+PASS | 提示词模板 | http 200 | code 200 | 1 ms | 操作成功 | keys=audit_advice,chat_guide,chat_audit,weekly_report,daily_tip,species_intro,polish,chat_species
+PASS | 反馈分页 | http 200 | code 200 | 3 ms | 操作成功 | total=13
+PASS | 反馈统计 | http 200 | code 200 | 15 ms | 操作成功 | total=13 pending=6 avgRating=4.5
+PASS | 操作日志 | http 200 | code 200 | 3 ms | 操作成功 | total=427
+PASS | 登录日志 | http 200 | code 200 | 3 ms | 操作成功 | total=350
+PASS | 日志汇总 | http 200 | code 200 | 2 ms | 操作成功 | operToday=7 loginToday=30
+PASS | 提交观测缺少图片 -> 400 | http 400 | code 400 | 10 ms | 请至少上传 1 张观测图片 | 
+PASS | 提交观测非法类群 -> 400 | http 400 | code 400 | 2 ms | 类群须为：昆虫、鸟类、植物、两栖爬行、真菌 | 
+PASS | 重复演示登录角色回退为普通用户 | http 200 | code 200 | 2 ms | 操作成功 | role=USER
+----------------------------------------------------------------------------------------------------
+合计 56 项，通过 56 项，失败 0 项
