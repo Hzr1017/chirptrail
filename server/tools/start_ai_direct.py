@@ -21,7 +21,11 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # 路径可通过环境变量覆盖
 LLAMA_SERVER_EXE = os.environ.get("LLAMA_SERVER_EXE", r"E:\Ollama\lib\ollama\llama-server.exe")
-MODEL_FILE = os.environ.get("LLAMA_MODEL_FILE", r"E:\ollama-models\blobs\sha256-00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4")
+# 默认 9B（GPU 显卡加速）；如需退回 4B 纯 CPU：
+#   设置 LLAMA_MODEL_FILE=...sha256-00fe7986... 且 LLAMA_NGL=0
+MODEL_FILE = os.environ.get("LLAMA_MODEL_FILE", r"E:\ollama-models\blobs\sha256-8012eef046b37c7811cc9bf1f699d8c46e80280e2c22e5c80a17b61c9ac8aad7")
+LLAMA_NGL = os.environ.get("LLAMA_NGL", "99")
+LLAMA_CTX = os.environ.get("LLAMA_CTX", "8192")
 MODEL_ALIAS = os.environ.get("CHIRPTRAIL_AI_MODEL", "chirptrail-qwen")
 AI_PORT = int(os.environ.get("AI_SERVER_PORT", "18080"))
 LLAMA_LIB_DIR = os.path.dirname(os.path.abspath(LLAMA_SERVER_EXE))
@@ -53,10 +57,23 @@ def main():
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
 
-    # 1. 启动独立 llama-server（纯 CPU 模式 -ngl 0，稳定不崩，关闭思考由后端请求参数控制）
+    # 1. 启动独立 llama-server（默认 -ngl 99 GPU 显卡加速常驻；LLAMA_NGL=0 时为纯 CPU）
     if not port_open(AI_PORT):
+        use_gpu = LLAMA_NGL.strip() != "0"
+        if use_gpu:
+            # llama-server 只在主目录找 ggml-cuda.dll，而它在 cuda_v12 子目录，建硬链接解决（不占额外磁盘）
+            cuda_link = os.path.join(LLAMA_LIB_DIR, "ggml-cuda.dll")
+            cuda_src = os.path.join(LLAMA_LIB_DIR, "cuda_v12", "ggml-cuda.dll")
+            if not os.path.exists(cuda_link) and os.path.exists(cuda_src):
+                try:
+                    os.link(cuda_src, cuda_link)
+                except OSError:
+                    pass
+        path_val = r"C:\Windows\System32;" + LLAMA_LIB_DIR
+        if use_gpu:
+            path_val += ";" + os.path.join(LLAMA_LIB_DIR, "cuda_v12")
         lib_env = {
-            "PATH": r"C:\Windows\System32;" + LLAMA_LIB_DIR,
+            "PATH": path_val,
             "SystemRoot": r"C:\Windows",
             "TEMP": r"E:\temp",
             "TMP": r"E:\temp",
@@ -65,8 +82,8 @@ def main():
         cmd = [
             LLAMA_SERVER_EXE, "--model", MODEL_FILE, "--alias", MODEL_ALIAS,
             "--port", str(AI_PORT), "--host", "127.0.0.1",
-            "-ngl", "0", "-c", "4096", "-t", "8", "-np", "2",
-            "--no-webui", "--offline", "--log-disable",
+            "-ngl", LLAMA_NGL, "-c", LLAMA_CTX, "-t", "8", "-np", "2",
+            "--no-webui", "--offline",
         ]
         p = subprocess.Popen(cmd, cwd=LLAMA_LIB_DIR, env=lib_env, stdin=subprocess.DEVNULL,
                              stdout=logf, stderr=logf, creationflags=flags)
