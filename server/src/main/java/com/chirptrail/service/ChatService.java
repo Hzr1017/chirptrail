@@ -57,7 +57,7 @@ public final class ChatService {
         Collections.reverse(hist);
         List<LlmClient.Msg> msgs = new ArrayList<>();
         String extraRule = context.length() > 0
-                ? "\n（注意：若用户询问物种外形或索要图片，正常用文字描述特征即可，切勿自己编造图片链接或网址，系统会自动在回复末尾附上物种实拍图。）" : "";
+                ? "\n（注意：若用户询问物种外形或索要图片，直接自然地用文字描述形态特征即可，不要编造任何图片链接或网址，也不要写“系统会自动附图”之类的说明。）" : "";
         msgs.add(new LlmClient.Msg("system", DictService.prompt(SCENE_PROMPT.get(scene)) + context + extraRule));
         for (Map<String, Object> h : hist) {
             msgs.add(new LlmClient.Msg(String.valueOf(h.get("role")), String.valueOf(h.get("content"))));
@@ -71,6 +71,7 @@ public final class ChatService {
 
         // 命中物种且提问涉及外形/图片/特征时，自动附上本地图鉴实拍图片（落库保存，历史会话同样可见）
         List<String> imgUrls = new ArrayList<>();
+        reply = reply.replaceAll("\\s*（注：[^）]*(?:系统|自动)[^）]*(?:附图|图片|照片)[^）]*）", "").trim();
         if (!refs.isEmpty() && wantImage(message)) {
             StringBuilder imgBlock = new StringBuilder();
             for (Map<String, Object> sp : refs) {

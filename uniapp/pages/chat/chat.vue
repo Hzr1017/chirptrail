@@ -30,7 +30,12 @@
       <view v-for="(m, i) in messages" :key="m.id || i" class="msg" :class="m.role">
         <view class="avatar" v-if="m.role === 'assistant'"><text>🦋</text></view>
         <view class="bubble-wrap">
-          <view class="bubble" v-if="m.role === 'assistant'" v-html="render(m.content)" @click="onBubbleClick($event, m)"></view>
+          <view class="bubble" v-if="m.role === 'assistant'">
+            <view v-html="renderText(m.content)"></view>
+            <view class="b-imgs" v-if="bubbleImgs(m.content).length">
+              <image v-for="u in bubbleImgs(m.content)" :key="u" class="b-img" :src="u" mode="widthFix" @click="previewImgs(m.content, u)" />
+            </view>
+          </view>
           <view class="bubble user-b" v-else><text>{{ m.content }}</text></view>
           <view class="msg-meta" v-if="m.role === 'assistant' && m.id && !m.pending">
             <text class="muted small">{{ m.fallback ? '离线模板回答' : (m.costMs ? '耗时 ' + m.costMs + ' ms' : '') }}</text>
@@ -99,17 +104,20 @@ const sessions = ref([])
 const showHistory = ref(false)
 const scrollId = ref('')
 
-function render(text) { return renderRich(text) }
-function onBubbleClick(e, m) {
-  const t = e && e.target
-  if (t && String(t.tagName || '').toLowerCase() === 'img' && t.src) {
-    const urls = []
-    const re = /!\[[^\]]*\]\(([^)\s]+)\)/g
-    let mm
-    const text = String((m && m.content) || '')
-    while ((mm = re.exec(text))) urls.push(imgUrl(mm[1]))
-    uni.previewImage({ urls: urls.length ? urls : [t.src], current: t.src })
-  }
+function renderText(text) {
+  const clean = String(text || '').replace(/!\[[^\]]*\]\([^)\s]+\)/g, '').replace(/\n{3,}/g, '\n\n').trim()
+  return renderRich(clean)
+}
+function bubbleImgs(text) {
+  const urls = []
+  const re = /!\[[^\]]*\]\(([^)\s]+)\)/g
+  let mm
+  const s = String(text || '')
+  while ((mm = re.exec(s))) urls.push(imgUrl(mm[1]))
+  return urls
+}
+function previewImgs(text, cur) {
+  uni.previewImage({ urls: bubbleImgs(text), current: cur })
 }
 function scrollBottom() {
   scrollId.value = ''
@@ -217,6 +225,8 @@ onLoad((q) => {
 .bubble-wrap { max-width: 78%; display: flex; flex-direction: column; }
 .msg.user .bubble-wrap { align-items: flex-end; }
 .bubble { background: #fff; border-radius: 4px 14px 14px 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.72; color: var(--ink); box-shadow: 0 4px 14px rgba(20, 60, 45, .05); word-break: break-word; }
+.b-imgs { margin-top: 4px; }
+.b-img { width: 100%; border-radius: 10px; display: block; background: #eef3f0; margin-top: 4px; }
 .user-b { background: linear-gradient(135deg, #1f7a5a, #2f9e6e); color: #fff; border-radius: 14px 4px 14px 14px; box-shadow: none; white-space: pre-wrap; }
 .msg-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding-left: 2px; }
 .fb { font-size: 14px; padding: 2px 4px; border-radius: 8px; opacity: .55; }
