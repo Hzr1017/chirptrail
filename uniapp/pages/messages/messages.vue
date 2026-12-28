@@ -72,6 +72,7 @@ onShow(() => {
 </script>
 
 <style scoped>
+.nav-holder { height: calc(46px + var(--status-bar-height)); }
 .nav-inner { height: 46px; display: flex; align-items: center; position: relative; padding: 0 12px; }
 .nav-back { width: 36px; flex: none; font-size: 24px; color: var(--ink); }
 .nav-clear { width: 56px; margin-left: auto; text-align: right; font-size: 13px; color: #1f7a5a; padding: 6px 0; flex: none; }
