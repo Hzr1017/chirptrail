@@ -57,7 +57,7 @@
             <div class="msg" :class="m.role">
               <div class="msg-ava">{{ m.role === 'user' ? '我' : '🦉' }}</div>
               <div class="msg-body">
-                <div class="bubble" v-html="render(m.content)"></div>
+                <div class="bubble" v-html="render(m.content)" @click="onBubbleClick"></div>
                 <div class="msg-foot">
                   <span v-if="m.role === 'assistant' && m.costMs" class="muted small">用时 {{ m.costMs }} ms</span>
                   <span v-if="m.role === 'assistant' && m.feedback" :class="m.feedback > 0 ? 'good' : 'bad'" class="small">{{ m.feedback > 0 ? '已标记为有帮助' : '已标记为需改进' }}</span>
@@ -125,9 +125,18 @@ function sceneIcon(s) { return allScenes.find((x) => x.code === s)?.icon || '�
 function render(text) {
   const esc = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   return esc
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
+      const clean = url.replace(/&amp;/g, '&')
+      const u = /^(https?:|data:|\/)/.test(clean) ? clean : '/' + clean
+      return '<img src="' + u + '" alt="' + alt + '" title="点击在新窗口查看大图" style="display:block;max-width:360px;width:100%;border-radius:12px;margin:8px 0;cursor:zoom-in;background:#f0f5f2;object-fit:cover"/>'
+    })
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/(^|\n)[-•]\s?(.+)/g, '$1· $2')
     .replace(/\n/g, '<br/>')
+}
+function onBubbleClick(e) {
+  const t = e && e.target
+  if (t && String(t.tagName || '').toLowerCase() === 'img' && t.src) window.open(t.src, '_blank')
 }
 
 async function scrollBottom() {

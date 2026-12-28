@@ -30,7 +30,7 @@
       <view v-for="(m, i) in messages" :key="m.id || i" class="msg" :class="m.role">
         <view class="avatar" v-if="m.role === 'assistant'"><text>🦋</text></view>
         <view class="bubble-wrap">
-          <view class="bubble" v-if="m.role === 'assistant'" v-html="render(m.content)"></view>
+          <view class="bubble" v-if="m.role === 'assistant'" v-html="render(m.content)" @click="onBubbleClick($event, m)"></view>
           <view class="bubble user-b" v-else><text>{{ m.content }}</text></view>
           <view class="msg-meta" v-if="m.role === 'assistant' && m.id && !m.pending">
             <text class="muted small">{{ m.fallback ? '离线模板回答' : (m.costMs ? '耗时 ' + m.costMs + ' ms' : '') }}</text>
@@ -76,7 +76,7 @@
 import { computed, nextTick, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import http from '../../common/http'
-import { store, fmt, renderRich } from '../../common/store'
+import { store, fmt, renderRich, imgUrl } from '../../common/store'
 import { toast } from '../../common/nav'
 import TabBar from '../../components/TabBar.vue'
 
@@ -100,6 +100,17 @@ const showHistory = ref(false)
 const scrollId = ref('')
 
 function render(text) { return renderRich(text) }
+function onBubbleClick(e, m) {
+  const t = e && e.target
+  if (t && String(t.tagName || '').toLowerCase() === 'img' && t.src) {
+    const urls = []
+    const re = /!\[[^\]]*\]\(([^)\s]+)\)/g
+    let mm
+    const text = String((m && m.content) || '')
+    while ((mm = re.exec(text))) urls.push(imgUrl(mm[1]))
+    uni.previewImage({ urls: urls.length ? urls : [t.src], current: t.src })
+  }
+}
 function scrollBottom() {
   scrollId.value = ''
   nextTick(() => { setTimeout(() => { scrollId.value = 'msg-end' }, 30) })

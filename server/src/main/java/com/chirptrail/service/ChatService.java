@@ -56,7 +56,9 @@ public final class ChatService {
         List<Map<String, Object>> hist = new ArrayList<>(ChatDao.recentMessages(sid, 6));
         Collections.reverse(hist);
         List<LlmClient.Msg> msgs = new ArrayList<>();
-        msgs.add(new LlmClient.Msg("system", DictService.prompt(SCENE_PROMPT.get(scene)) + context));
+        String extraRule = context.length() > 0
+                ? "\n（注意：若用户询问物种外形或索要图片，正常用文字描述特征即可，切勿自己编造图片链接或网址，系统会自动在回复末尾附上物种实拍图。）" : "";
+        msgs.add(new LlmClient.Msg("system", DictService.prompt(SCENE_PROMPT.get(scene)) + context + extraRule));
         for (Map<String, Object> h : hist) {
             msgs.add(new LlmClient.Msg(String.valueOf(h.get("role")), String.valueOf(h.get("content"))));
         }
@@ -67,6 +69,24 @@ public final class ChatService {
         boolean fallback = !r.ok;
         String reply = r.ok ? r.content : fallbackReply(refs, scene);
 
+        // 命中物种且提问涉及外形/图片/特征时，自动附上本地图鉴实拍图片（落库保存，历史会话同样可见）
+        List<String> imgUrls = new ArrayList<>();
+        if (!refs.isEmpty() && wantImage(message)) {
+            StringBuilder imgBlock = new StringBuilder();
+            for (Map<String, Object> sp : refs) {
+                Object cover = sp.get("coverImage");
+                if (cover == null || String.valueOf(cover).trim().isEmpty()) continue;
+                String u = String.valueOf(cover).trim();
+                String name = String.valueOf(sp.get("nameCn"));
+                if (imgUrls.size() >= 2) break;
+                imgUrls.add(u);
+                imgBlock.append("\n\n![").append(name).append("](").append(u).append(")");
+            }
+            if (!imgUrls.isEmpty() && !reply.contains("![")) {
+                reply = reply.trim() + imgBlock.toString();
+            }
+        }
+
         // 4) 落库
         ChatDao.insertMessage(sid, userId, "user", message, 0);
         ChatDao.insertMessage(sid, userId, "assistant", reply, (int) r.costMs);
@@ -75,6 +95,7 @@ public final class ChatService {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("sessionId", sid);
         out.put("reply", reply);
+        out.put("images", imgUrls);
         out.put("costMs", r.costMs);
         out.put("fallback", fallback);
         out.put("scene", scene);
@@ -83,6 +104,16 @@ public final class ChatService {
         out.put("refs", refNames);
         out.put("model", r.model);
         return out;
+    }
+
+    private static final String[] IMAGE_KEYWORDS = {
+            "图片", "照片", "看看", "长什么样", "长啥样", "什么样", "样子", "模样", "外观", "形态", "特征", "认识一下", "介绍"
+    };
+
+    private static boolean wantImage(String msg) {
+        if (msg == null || msg.isEmpty()) return false;
+        for (String k : IMAGE_KEYWORDS) if (msg.contains(k)) return true;
+        return false;
     }
 
     /** 简单的关键词知识检索：物种中文名、别名、科名与常见提问词 */

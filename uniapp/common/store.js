@@ -56,6 +56,10 @@ export function renderRich(text, opts) {
   const boldStyle = (opts && opts.boldStyle) || 'color:#1f7a5a'
   const esc = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   return esc
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
+      const u = imgUrl(url.replace(/&amp;/g, '&'))
+      return '<img src="' + u + '" alt="' + alt + '" style="display:block;max-width:100%;width:100%;border-radius:10px;margin:6px 0;background:#eef3f0;object-fit:cover"/>'
+    })
     .replace(/\*\*(.+?)\*\*/g, '<b style="' + boldStyle + '">$1</b>')
     .replace(/^&gt;\s?(.+)$/gm, '<span style="display:inline-block;font-size:11.5px;color:#8a9a93;margin-top:4px">📎 $1</span>')
     .replace(/\n/g, '<br/>')

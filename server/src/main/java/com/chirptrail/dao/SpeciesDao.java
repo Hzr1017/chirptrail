@@ -56,7 +56,7 @@ public final class SpeciesDao {
     }
 
     public static List<Map<String, Object>> listEnabled() {
-        return Db.query("select id, name_cn as nameCn, name_latin as nameLatin, category, family, aliases, habitat, rarity, protection_level as protectionLevel, ai_class_index as aiClassIndex "
+        return Db.query("select id, name_cn as nameCn, name_latin as nameLatin, category, family, aliases, habitat, appearance, description, cover_image as coverImage, rarity, protection_level as protectionLevel, ai_class_index as aiClassIndex "
                 + "from species where status=1 order by id");
     }
 
