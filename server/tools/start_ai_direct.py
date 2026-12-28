@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""
+虫鸣鸟迹 · 稳定版本地 AI 大模型与后端一键启动脚本
+====================================================
+适用场景：
+  Ollama 0.40.24 在部分机器上出现「首次加载成功、卸载重载后 llama-server 退出码 5」的问题。
+  本脚本绕过 Ollama 调度器，直接常驻运行原生 llama-server（自带 OpenAI 兼容 /v1/chat/completions 接口），
+  后端通过环境变量 CHIRPTRAIL_AI_PROVIDER=openai 直连它，模型常驻内存不反复加载，问答稳定不超时。
+
+用法（在电脑本机执行）：
+  python server/tools/start_ai_direct.py
+"""
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# 路径可通过环境变量覆盖
+LLAMA_SERVER_EXE = os.environ.get("LLAMA_SERVER_EXE", r"E:\Ollama\lib\ollama\llama-server.exe")
+MODEL_FILE = os.environ.get("LLAMA_MODEL_FILE", r"E:\ollama-models\blobs\sha256-00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4")
+MODEL_ALIAS = os.environ.get("CHIRPTRAIL_AI_MODEL", "chirptrail-qwen")
+AI_PORT = int(os.environ.get("AI_SERVER_PORT", "18080"))
+LLAMA_LIB_DIR = os.path.dirname(os.path.abspath(LLAMA_SERVER_EXE))
+
+TOMCAT_HOME = os.environ.get("CATALINA_HOME", r"E:\tools\apache-tomcat-9.0.125")
+JAVA_HOME = os.environ.get("JAVA_HOME", r"E:\tools\jdk-17.0.21.1+2")
+
+
+def clean_env():
+    env = dict(os.environ)
+    for k in list(env.keys()):
+        ku = k.upper()
+        if ku in ("NODE_OPTIONS", "ELECTRON_RUN_AS_NODE", "NODE_EXTRA_CA_CERTS", "PYTHONPATH", "CLASSPATH",
+                  "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+            env.pop(k, None)
+        elif ku.startswith(("CODEBUDDY_", "WORKBUDDY_")):
+            env.pop(k, None)
+    return env
+
+
+def port_open(port):
+    with socket.socket() as s:
+        s.settimeout(1)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def main():
+    os.makedirs("E:/temp", exist_ok=True)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+
+    # 1. 启动独立 llama-server（纯 CPU 模式 -ngl 0，稳定不崩，关闭思考由后端请求参数控制）
+    if not port_open(AI_PORT):
+        lib_env = {
+            "PATH": r"C:\Windows\System32;" + LLAMA_LIB_DIR,
+            "SystemRoot": r"C:\Windows",
+            "TEMP": r"E:\temp",
+            "TMP": r"E:\temp",
+        }
+        logf = open("E:/temp/llama_direct_server.log", "ab")
+        cmd = [
+            LLAMA_SERVER_EXE, "--model", MODEL_FILE, "--alias", MODEL_ALIAS,
+            "--port", str(AI_PORT), "--host", "127.0.0.1",
+            "-ngl", "0", "-c", "4096", "-t", "8", "-np", "2",
+            "--no-webui", "--offline", "--log-disable",
+        ]
+        p = subprocess.Popen(cmd, cwd=LLAMA_LIB_DIR, env=lib_env, stdin=subprocess.DEVNULL,
+                             stdout=logf, stderr=logf, creationflags=flags)
+        print(f"已启动独立 llama-server (PID {p.pid})，等待模型就绪...", flush=True)
+        for _ in range(60):
+            try:
+                r = opener.open(f"http://127.0.0.1:{AI_PORT}/health", timeout=2).read().decode()
+                if "ok" in r:
+                    print("AI 推理服务就绪。", flush=True)
+                    break
+            except Exception:
+                pass
+            time.sleep(0.5)
+    else:
+        print(f"AI 推理服务端口 {AI_PORT} 已在监听，跳过启动。", flush=True)
+
+    # 2. 启动 Tomcat（带 OpenAI 直连环境变量）
+    if not port_open(8080):
+        env = clean_env()
+        env["PATH"] = JAVA_HOME + r"\bin;C:\Windows\system32;C:\Windows;" + TOMCAT_HOME + r"\bin"
+        env["JAVA_HOME"] = JAVA_HOME
+        env["JRE_HOME"] = JAVA_HOME
+        env["CATALINA_HOME"] = TOMCAT_HOME
+        env["CATALINA_BASE"] = TOMCAT_HOME
+        env["CHIRPTRAIL_DB_USER"] = os.environ.get("CHIRPTRAIL_DB_USER", "root")
+        env["CHIRPTRAIL_AI_PROVIDER"] = "openai"
+        env["CHIRPTRAIL_AI_BASE_URL"] = f"http://127.0.0.1:{AI_PORT}"
+        env["CHIRPTRAIL_AI_MODEL"] = MODEL_ALIAS
+        out = open(TOMCAT_HOME + r"\logs\catalina_manual.out", "wb")
+        subprocess.Popen(["cmd.exe", "/c", TOMCAT_HOME + r"\bin\catalina.bat", "run"],
+                         cwd=TOMCAT_HOME + r"\bin", stdin=subprocess.DEVNULL, stdout=out, stderr=out,
+                         env=env, creationflags=flags)
+        print("正在启动 Tomcat...", flush=True)
+        for _ in range(60):
+            if port_open(8080):
+                try:
+                    if opener.open("http://127.0.0.1:8080/api/public/config", timeout=3).status == 200:
+                        print("Tomcat 后端就绪：http://127.0.0.1:8080", flush=True)
+                        break
+                except Exception:
+                    pass
+            time.sleep(1)
+    else:
+        print("Tomcat 8080 已在运行，跳过启动。若刚改过 AI 配置请重启 Tomcat 使环境变量生效。", flush=True)
+
+    # 3. 若需手机数据线直连，配置 adb reverse（可选）
+    adb = shutil.which("adb")
+    if adb:
+        try:
+            subprocess.run([adb, "reverse", "tcp:8080", "tcp:8080"], timeout=10, capture_output=True)
+        except Exception:
+            pass
+
+
+if __name__ == "__main__":
+    main()

@@ -94,6 +94,11 @@ public final class LlmClient {
                 url = baseUrl + "/v1/chat/completions";
                 body.addProperty("temperature", temperature);
                 body.addProperty("max_tokens", maxTokens);
+                if (baseUrl.contains("127.0.0.1") || baseUrl.contains("localhost")) {
+                    JsonObject tk = new JsonObject();
+                    tk.addProperty("enable_thinking", false);
+                    body.add("chat_template_kwargs", tk);
+                }
             }
             HttpRequest.Builder rb = HttpRequest.newBuilder(URI.create(url))
                     .timeout(Duration.ofMillis(timeoutMs))
