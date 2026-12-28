@@ -40,6 +40,17 @@
   3. 安卓 App：菜单「发行 → 原生 App-云打包」（需登录 DCloud 账号，选择 Android 后等待云端出包），
      或「发行 → 原生 App-本地打包」配合离线 SDK；打包后的 APK 可安装到安卓手机（Android 5.0+）。
      本交付包内的“虫鸣鸟迹-安卓单机版-v1.0.0.apk”是上一代原生单机版，与本 uni-app 版共用同一套种子数据与端侧 AI 桥。
+  本课程设计环境的云打包参数（已配置）：
+     DCloud 账号 3082343412@qq.com（HBuilderX 中已登录）
+     AppID：__UNI__A1C8AFC（已写入 manifest.json，勿随意“重新获取”，否则会更换应用标识）
+     Android 包名：com.chirptrail.uniapp
+     证书：云端证书（--android.androidpacktype 3；DCloud 已停用公共测试证书，新应用不可再用 1）
+     命令行提交：cli.exe pack --project E:/chirptrail/uniapp --platform android
+                 --android.packagename com.chirptrail.uniapp --android.androidpacktype 3 --ignoreWarnings true
+     依赖插件（已装到 E:\tools\HBuilderX\plugins）：amazon-corretto、launcher、launcher-tools、
+                 node_modules、app-safe-pack；首次提交前需重启 HBuilderX 让插件生效。
+     注意：DCloud 要求账号在 https://dev.dcloud.net.cn/pages/user/info 绑定手机号后才能提交云打包，
+           若报“尚未绑定手机号”，请先在网页端用同一账号完成绑定，再回到 HBuilderX 重新提交。
 
 六、命令行编译（不登录 HBuilderX 时，用内置编译器直接出 H5 包）
   set TEMP=E:\temp & set TMP=E:\temp
