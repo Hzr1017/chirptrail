@@ -1,0 +1,22 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "id": 1,
+  "title": "春季观鸟周：寻找校园里的羽翼邻居",
+  "cover": "uploads/activity/act1.jpg",
+  "description": "春季候鸟北迁，组织同学沿后山步道与东湖湿地开展定点观察，记录旅鸟与留鸟的种类与数量。",
+  "regionId": 2,
+  "regionName": "后山步道区",
+  "startTime": "2026-03-16 07:30:00",
+  "endTime": "2026-03-22 18:00:00",
+  "signupDeadline": "2026-03-14 18:00:00",
+  "quota": 40,
+  "points": 15,
+  "organizer": "生物社团",
+  "status": "ONGOING",
+  "signupCount": 27,
+  "createTime": "2026-12-27 21:19:29",
+  "mySignup": 0
+ }
+}

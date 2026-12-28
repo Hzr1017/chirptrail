@@ -1,0 +1,22 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwibmFtZSI6InhpYW5naHoiLCJyb2xlIjoiVVNFUiIsImp0aSI6IjBkZmU5M2UzMWE1ZTQ2ODA4ZGViNTI3Mjk1ZjYyOTBmIiwiaWF0IjoxNzk4NDI2NTg2LCJleHAiOjE3OTg0Njk3ODZ9.fZOPkEV_ZotOqEomK7NnnKl6YElJdnbDeUYryA_3fGk",
+  "user": {
+   "id": 3,
+   "username": "xianghz",
+   "nickname": "项泓泽",
+   "avatar": "",
+   "role": "USER",
+   "email": "2412402180211@stu.gdpi.edu.cn",
+   "phone": "13420242296",
+   "bio": "负责观测上报与移动端开发",
+   "points": 376,
+   "status": 1,
+   "lastLoginTime": "2026-12-26 15:19:29",
+   "lastLoginIp": "172.16.8.204",
+   "createTime": "2026-05-26 21:19:29"
+  }
+ }
+}

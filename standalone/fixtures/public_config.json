@@ -1,0 +1,68 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "siteName": "虫鸣鸟迹",
+  "uploadMaxMb": 5,
+  "confidenceHigh": 0.6,
+  "confidenceLow": 0.3,
+  "pointsPerApproved": 10,
+  "observeRules": "不采摘、不捕捉、不投喂、不打扰；图片需本人拍摄；专家审核后方可计入统计。",
+  "categories": [
+   {
+    "id": 16,
+    "dictType": "CATEGORY",
+    "dictLabel": "昆虫",
+    "dictValue": "昆虫",
+    "sort": 1,
+    "remark": "节肢动物门昆虫纲",
+    "status": 1,
+    "updateTime": "2026-12-27 21:19:30"
+   },
+   {
+    "id": 17,
+    "dictType": "CATEGORY",
+    "dictLabel": "鸟类",
+    "dictValue": "鸟类",
+    "sort": 2,
+    "remark": "鸟纲",
+    "status": 1,
+    "updateTime": "2026-12-27 21:19:30"
+   },
+   {
+    "id": 18,
+    "dictType": "CATEGORY",
+    "dictLabel": "植物",
+    "dictValue": "植物",
+    "sort": 3,
+    "remark": "维管植物",
+    "status": 1,
+    "updateTime": "2026-12-27 21:19:30"
+   },
+   {
+    "id": 19,
+    "dictType": "CATEGORY",
+    "dictLabel": "两栖爬行",
+    "dictValue": "两栖爬行动物",
+    "sort": 4,
+    "remark": "两栖纲与爬行纲",
+    "status": 1,
+    "updateTime": "2026-12-27 21:19:30"
+   },
+   {
+    "id": 20,
+    "dictType": "CATEGORY",
+    "dictLabel": "真菌",
+    "dictValue": "真菌",
+    "sort": 5,
+    "remark": "大型真菌",
+    "status": 1,
+    "updateTime": "2026-12-27 21:19:30"
+   }
+  ],
+  "demoMode": true,
+  "aiModel": "qwen3.5-9b:latest",
+  "aiProvider": "ollama",
+  "captchaEnabled": true
+ }
+}

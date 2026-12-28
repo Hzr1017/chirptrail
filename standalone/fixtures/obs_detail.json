@@ -1,0 +1,84 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "id": 1731,
+  "obsNo": "OBS202612271731",
+  "userId": 7,
+  "userNickname": "苏禾",
+  "username": "expert03",
+  "userAvatar": "",
+  "userRole": "EXPERT",
+  "speciesId": 36,
+  "speciesName": "南天竹",
+  "speciesLatin": "Nandina domestica",
+  "speciesFamily": "小檗科",
+  "speciesCover": "uploads/species/sp36_1.jpg",
+  "proposedName": "南天竹",
+  "category": "植物",
+  "regionId": 4,
+  "regionName": "教学区绿化带",
+  "regionType": "绿化带",
+  "count": 1,
+  "observedAt": "2026-12-27 08:16:28",
+  "habitat": "花坛",
+  "weather": "多云",
+  "description": "例行巡查教学区绿化带时记录到南天竹：形态特征典型，数量约1只，请专家复核，建议纳入本月观测名录。",
+  "lng": 112.461855,
+  "lat": 23.047922,
+  "aiCandidates": [
+   {
+    "name": "南天竹",
+    "source": "IMAGE",
+    "speciesId": 36.0,
+    "confidence": 0.647
+   },
+   {
+    "name": "荷花",
+    "source": "IMAGE",
+    "speciesId": 33.0,
+    "confidence": 0.1348
+   },
+   {
+    "name": "红花檵木",
+    "source": "IMAGE",
+    "speciesId": 35.0,
+    "confidence": 0.133
+   }
+  ],
+  "aiTop1SpeciesId": 36,
+  "aiConfidence": 0.647,
+  "status": "APPROVED",
+  "rejectReason": "",
+  "auditUserId": 2,
+  "auditUserName": "李响",
+  "auditTime": "2026-12-27 20:00:00",
+  "riskLevel": "低",
+  "version": 0,
+  "createTime": "2026-12-27 08:43:28",
+  "updateTime": "2026-12-27 21:19:29",
+  "images": [
+   {
+    "id": 961,
+    "url": "uploads/obs/OBS202612271731.jpg",
+    "originalName": "OBS202612271731.jpg",
+    "sizeKb": 102,
+    "width": 375,
+    "height": 500,
+    "createTime": "2026-12-27 21:19:29"
+   }
+  ],
+  "logs": [
+   {
+    "id": 1629,
+    "action": "APPROVE",
+    "remark": "审核通过，确认为南天竹",
+    "createTime": "2026-12-27 20:00:00",
+    "auditorName": "李响",
+    "auditorRole": "EXPERT"
+   }
+  ],
+  "owner": false,
+  "aiTop1Name": "南天竹"
+ }
+}

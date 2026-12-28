@@ -1,0 +1,22 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1IiwibmFtZSI6ImV4cGVydDAxIiwicm9sZSI6IkVYUEVSVCIsImp0aSI6IjExYjdhNjkxYjJmYTRlNzY5MWQzYTVmNzc4M2E2NzY2IiwiaWF0IjoxNzk4NDI2NTg2LCJleHAiOjE3OTg0Njk3ODZ9.f6c2de4KUyf_imF3JcwogKb-o9DOMVr3bXDSRwdEiDY",
+  "user": {
+   "id": 5,
+   "username": "expert01",
+   "nickname": "魏东篱",
+   "avatar": "",
+   "role": "EXPERT",
+   "email": "weidl@chirptrail.edu.cn",
+   "phone": "13407534172",
+   "bio": "生物教研组教师，校园物种审核专家",
+   "points": 178,
+   "status": 1,
+   "lastLoginTime": "2026-12-26 16:19:29",
+   "lastLoginIp": "172.16.8.54",
+   "createTime": "2026-05-27 21:19:29"
+  }
+ }
+}

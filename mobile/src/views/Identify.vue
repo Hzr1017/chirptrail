@@ -232,7 +232,7 @@ async function submit() {
   }
   try {
     await http.post('/api/observation', payload, { silent: true })
-    showSuccessToast('提交成功，等待专家审核')
+    showSuccessToast(import.meta.env.VITE_LOCAL === '1' ? '提交成功，已由本机专家自动审核通过' : '提交成功，等待专家审核')
     router.push('/my-obs')
   } catch (e) { showToast(e?.msg || '提交失败，请稍后再试') } finally { saving.value = false }
 }

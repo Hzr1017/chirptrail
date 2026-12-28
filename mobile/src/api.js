@@ -1,9 +1,13 @@
 import axios from 'axios'
 import { showToast } from 'vant'
 import router from './router'
+import { localAdapter } from './local/adapter'
 
 // 移动端接口层：与 PC 端共用同一套 REST 接口，令牌单独保存在 ct_m_token
-const http = axios.create({ baseURL: '', timeout: 120000 })
+const IS_LOCAL = import.meta.env.VITE_LOCAL === '1'
+const http = IS_LOCAL
+  ? axios.create({ baseURL: '', timeout: 300000, adapter: localAdapter })
+  : axios.create({ baseURL: '', timeout: 120000 })
 
 export function getToken() { return localStorage.getItem('ct_m_token') || '' }
 

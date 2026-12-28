@@ -1,0 +1,65 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "id": 1,
+  "nameCn": "菜粉蝶",
+  "nameLatin": "Pieris rapae",
+  "category": "昆虫",
+  "family": "粉蝶科",
+  "aliases": "白粉蝶,菜青虫",
+  "habitat": "菜地、花坛、草坪边缘",
+  "appearance": "成虫体长16~20毫米，翅白色，前翅顶角有黑斑，翅反面淡黄绿色；幼虫青绿色，俗称菜青虫",
+  "protectionLevel": "无",
+  "rarity": "常见",
+  "description": "菜粉蝶是校园里最常见的蝴蝶之一，几乎全年可见，喜在菜地与花坛间低飞访花。幼虫取食十字花科植物，是观察昆虫变态发育的入门物种。",
+  "coverImage": "uploads/species/sp1_1.jpg",
+  "aiClassIndex": 324,
+  "viewCount": 94,
+  "status": 1,
+  "createBy": 1,
+  "createTime": "2026-12-27 21:19:29",
+  "updateTime": "2026-12-28 10:30:35",
+  "obsCount": 44,
+  "favorited": false,
+  "favoriteCount": 1,
+  "recentObservations": [
+   {
+    "id": 1010,
+    "observedAt": "2026-12-22 08:20:50",
+    "regionId": 2,
+    "regionName": "后山步道区",
+    "userNickname": "项泓泽",
+    "count": 1,
+    "cover": "uploads/obs/OBS202612221010.jpg"
+   },
+   {
+    "id": 620,
+    "observedAt": "2026-12-08 11:34:09",
+    "regionId": 2,
+    "regionName": "后山步道区",
+    "userNickname": "栖迟",
+    "count": 2,
+    "cover": null
+   },
+   {
+    "id": 852,
+    "observedAt": "2026-12-03 17:54:35",
+    "regionId": 4,
+    "regionName": "教学区绿化带",
+    "userNickname": "叙白",
+    "count": 1,
+    "cover": "uploads/obs/OBS202612030852.jpg"
+   },
+   {
+    "id": 1455,
+    "observedAt": "2026-11-28 17:06:36",
+    "regionId": 3,
+    "regionName": "中心草坪区",
+    "userNickname": "溪午",
+    "count": 5,
+    "cover": "uploads/obs/OBS202611281455.jpg"
+   }
+  ]
+ }
+}

@@ -47,16 +47,19 @@
     </section>
 
     <section class="card menu">
+      <div v-if="nativeBridge" class="m-item" @click="openModel">
+        <span class="m-ico" style="background:#e6f3ec">🧠</span><b>端侧模型</b><span class="m-sub">{{ modelHint }}</span><i>›</i>
+      </div>
       <div class="m-item" @click="openFeedback">
         <span class="m-ico" style="background:#f3eefb">💡</span><b>意见反馈</b><span class="m-sub">建议 / 问题</span><i>›</i>
       </div>
       <div class="m-item" @click="showAbout = true">
-        <span class="m-ico" style="background:#eef3f0">ℹ️</span><b>关于平台</b><span class="m-sub">v1.0.0 · H5</span><i>›</i>
+        <span class="m-ico" style="background:#eef3f0">ℹ️</span><b>关于平台</b><span class="m-sub">{{ IS_LOCAL ? 'v1.0.0 · 单机版' : 'v1.0.0 · H5' }}</span><i>›</i>
       </div>
     </section>
 
     <button class="logout-btn" @click="logout">退出登录</button>
-    <p class="ver">虫鸣鸟迹 · 移动端 H5 v1.0.0</p>
+    <p class="ver">{{ IS_LOCAL ? '虫鸣鸟迹 · 安卓单机版 v1.0.0（端侧 AI）' : '虫鸣鸟迹 · 移动端 H5 v1.0.0' }}</p>
 
     <!-- 收藏弹层 -->
     <van-popup v-model:show="showFav" position="bottom" round>
@@ -95,8 +98,8 @@
         <div class="sheet-title">关于虫鸣鸟迹</div>
         <div class="ab-logo">🦋</div>
         <p class="ab-desc">「虫鸣鸟迹」是一个面向校园的生物多样性公民观测平台：用手机拍下身边的昆虫、鸟类、植物、两栖爬行与真菌，借助本地图像分类模型与本地大语言模型完成辅助识别、科普问答与审核辅助，由审核专家确认后汇入校园物种图鉴与数据大屏。</p>
-        <div class="ab-row"><span>版本</span><b>v1.0.0（H5 移动端）</b></div>
-        <div class="ab-row"><span>技术栈</span><b>Vue 3 · Vant 4 · Vite</b></div>
+        <div class="ab-row"><span>版本</span><b>{{ IS_LOCAL ? 'v1.0.0（安卓单机版 · 端侧 AI）' : 'v1.0.0（H5 移动端）' }}</b></div>
+        <div class="ab-row"><span>技术栈</span><b>{{ IS_LOCAL ? 'Vue 3 · Vant 4 · ONNX Runtime · llama.cpp' : 'Vue 3 · Vant 4 · Vite' }}</b></div>
         <div class="ab-row"><span>课程</span><b>数字化系统开发课程设计</b></div>
         <div class="ab-row"><span>团队</span><b>24 人工智能创新 3B 班 · 黄志锐 / 李响 / 项泓泽 / 郭城煜</b></div>
         <p class="ab-foot">观察公约：{{ config?.observeRules || '不采摘、不捕捉、不投喂、不打扰。' }}</p>
@@ -108,14 +111,28 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { showConfirmDialog, showSuccessToast, showToast } from 'vant'
 import http from '../api'
 import { store, imgUrl } from '../store'
+import { hasNative, modelStatus } from '../local/bridge'
 import TabBar from '../components/TabBar.vue'
 
+const IS_LOCAL = import.meta.env.VITE_LOCAL === '1'
 const router = useRouter()
+const nativeBridge = hasNative()
+const modelHint = ref('')
+function refreshModel() {
+  const st = modelStatus()
+  if (!st || !st.installed) modelHint.value = '未安装 · 点击导入'
+  else if (st.ready) modelHint.value = (st.model || '端侧大模型') + ' 已就绪'
+  else if (st.loading) modelHint.value = '加载中…'
+  else modelHint.value = '已安装 · 待加载'
+}
+function openModel() {
+  try { window.CtNative.openModelManager() } catch (e) { showToast('当前环境不支持模型管理') }
+}
 const my = ref(null)
 const config = ref(null)
 const showFav = ref(false)
@@ -162,6 +179,8 @@ async function logout() {
 }
 
 onMounted(async () => {
+  refreshModel()
+  window.addEventListener('ct-model-changed', refreshModel)
   try {
     const r = await http.get('/api/observation/my/stats', { silent: true })
     my.value = r.data
@@ -169,6 +188,7 @@ onMounted(async () => {
   } catch (e) { /* ignore */ }
   http.get('/api/public/config', { silent: true }).then((r) => { config.value = r.data }).catch(() => {})
 })
+onUnmounted(() => { window.removeEventListener('ct-model-changed', refreshModel) })
 </script>
 
 <style scoped>

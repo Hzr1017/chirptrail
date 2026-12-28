@@ -31,3 +31,8 @@ build/
 out/
 *.idsig
 *.keystore
+
+# 安卓单机版构建中间产物（源码在 standalone/android，模型与 APK 不入库）
+.cxx/
+.gradle/
+local.properties

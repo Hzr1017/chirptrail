@@ -1,0 +1,11 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "total": 45,
+  "approved": 37,
+  "pending": 2,
+  "rejected": 6,
+  "points": 376
+ }
+}

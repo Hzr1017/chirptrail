@@ -1,0 +1,88 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.chirptrail.lite'
+    compileSdk 34
+    buildToolsVersion '34.0.0'
+    ndkVersion '27.2.12479018'
+    ndkPath 'E:/android-sdk/ndk/android-ndk-r27c'
+
+    defaultConfig {
+        applicationId 'com.chirptrail.lite'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+
+        ndk {
+            // 真机 arm64-v8a（12GB 内存机型均为 64 位）
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static', '-DANDROID_TOOLCHAIN=clang'
+                cppFlags '-O3', '-std=c++17'
+            }
+        }
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file('../keystore/chirptrail.jks')
+            storePassword 'chirptrail2026'
+            keyAlias 'chirptrail'
+            keyPassword 'chirptrail2026'
+        }
+        release {
+            storeFile file('../keystore/chirptrail.jks')
+            storePassword 'chirptrail2026'
+            keyAlias 'chirptrail'
+            keyPassword 'chirptrail2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        // 模型与可执行数据不压缩，assets 读取更快
+        noCompress 'onnx', 'gguf'
+    }
+
+    packaging {
+        jniLibs {
+            // 库文件不压缩直接映射，减少安装后占用与启动解压
+            useLegacyPackaging = false
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation(name: 'onnxruntime-android-1.18.0', ext: 'aar')
+}

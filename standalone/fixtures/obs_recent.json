@@ -1,0 +1,84 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": [
+  {
+   "id": 1731,
+   "proposedName": "南天竹",
+   "speciesName": "南天竹",
+   "category": "植物",
+   "regionName": "教学区绿化带",
+   "userNickname": "苏禾",
+   "observedAt": "2026-12-27 08:16:28",
+   "createTime": "2026-12-27 08:43:28",
+   "auditTime": "2026-12-27 20:00:00",
+   "cover": "uploads/obs/OBS202612271731.jpg",
+   "speciesCover": "uploads/species/sp36_1.jpg"
+  },
+  {
+   "id": 1800,
+   "proposedName": "黄猄蚁",
+   "speciesName": "黄猄蚁",
+   "category": "昆虫",
+   "regionName": "运动场周边",
+   "userNickname": "溪午",
+   "observedAt": "2026-12-27 17:17:03",
+   "createTime": "2026-12-27 19:37:03",
+   "auditTime": "2026-12-27 18:00:00",
+   "cover": null,
+   "speciesCover": "uploads/species/sp8_1.jpg"
+  },
+  {
+   "id": 449,
+   "proposedName": "中华大刀螳",
+   "speciesName": "中华大刀螳",
+   "category": "昆虫",
+   "regionName": "运动场周边",
+   "userNickname": "既白",
+   "observedAt": "2026-12-27 18:59:43",
+   "createTime": "2026-12-27 20:40:43",
+   "auditTime": "2026-12-27 18:00:00",
+   "cover": "uploads/obs/OBS202612270449.jpg",
+   "speciesCover": "uploads/species/sp11_1.jpg"
+  },
+  {
+   "id": 1687,
+   "proposedName": "蒲公英",
+   "speciesName": "蒲公英",
+   "category": "植物",
+   "regionName": "运动场周边",
+   "userNickname": "魏东篱",
+   "observedAt": "2026-12-27 16:32:38",
+   "createTime": "2026-12-27 17:53:38",
+   "auditTime": "2026-12-27 14:00:00",
+   "cover": "uploads/obs/OBS202612271687.jpg",
+   "speciesCover": "uploads/species/sp32_1.jpg"
+  },
+  {
+   "id": 328,
+   "proposedName": "大山雀",
+   "speciesName": "大山雀",
+   "category": "鸟类",
+   "regionName": "教学区绿化带",
+   "userNickname": "景行",
+   "observedAt": "2026-12-26 16:19:34",
+   "createTime": "2026-12-26 20:42:34",
+   "auditTime": "2026-12-27 13:42:34",
+   "cover": null,
+   "speciesCover": "uploads/species/sp24_1.jpg"
+  },
+  {
+   "id": 1680,
+   "proposedName": "金翅雀",
+   "speciesName": "金翅雀",
+   "category": "鸟类",
+   "regionName": "运动场周边",
+   "userNickname": "景行",
+   "observedAt": "2026-12-27 07:06:18",
+   "createTime": "2026-12-27 07:57:18",
+   "auditTime": "2026-12-27 12:00:00",
+   "cover": "uploads/obs/OBS202612271680.jpg",
+   "speciesCover": "uploads/species/sp25_1.jpg"
+  }
+ ]
+}

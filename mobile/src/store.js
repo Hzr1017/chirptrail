@@ -31,7 +31,7 @@ export const RISK_CN = { 高: '高风险', 中: '中风险', 低: '低风险' }
 
 export function imgUrl(u) {
   if (!u) return ''
-  if (/^https?:\/\//.test(u) || u.startsWith('/')) return u
+  if (/^https?:\/\//.test(u) || u.startsWith('/') || u.startsWith('data:') || u.startsWith('blob:')) return u
   return '/' + u
 }
 export function pct(v, d = 0) { return (Number(v || 0) * 100).toFixed(d) + '%' }

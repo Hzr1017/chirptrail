@@ -1,0 +1,72 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": [
+  {
+   "id": 1,
+   "name": "东湖湿地区",
+   "areaType": "湿地",
+   "centerLng": 112.4612,
+   "centerLat": 23.0521,
+   "radius": 260,
+   "description": "校园东侧人工湖与滨水湿地，水生植物丰富，是蜻蜓、豆娘与鹭鸟的主要栖息地。",
+   "status": 1,
+   "obsCount": 297
+  },
+  {
+   "id": 2,
+   "name": "后山步道区",
+   "areaType": "林带",
+   "centerLng": 112.4645,
+   "centerLat": 23.0568,
+   "radius": 320,
+   "description": "校园北侧山林步道，乔灌木层次完整，适合观察林鸟、蝉与林下真菌。",
+   "status": 1,
+   "obsCount": 331
+  },
+  {
+   "id": 3,
+   "name": "中心草坪区",
+   "areaType": "草坪",
+   "centerLng": 112.4603,
+   "centerLat": 23.0502,
+   "radius": 180,
+   "description": "教学楼前的开阔草坪，是蚱蜢、蟋蟀与麻雀、白头鹎最常出没的区域。",
+   "status": 1,
+   "obsCount": 328
+  },
+  {
+   "id": 4,
+   "name": "教学区绿化带",
+   "areaType": "绿化带",
+   "centerLng": 112.4628,
+   "centerLat": 23.0491,
+   "radius": 150,
+   "description": "教学楼之间的绿化带与花坛，蜜源植物集中，访花昆虫数量多。",
+   "status": 1,
+   "obsCount": 302
+  },
+  {
+   "id": 5,
+   "name": "图书馆花园区",
+   "areaType": "花园",
+   "centerLng": 112.4592,
+   "centerLat": 23.0486,
+   "radius": 120,
+   "description": "图书馆周边的观赏花境，四季有花，是灰蝶与蜂类的重要观察点。",
+   "status": 1,
+   "obsCount": 304
+  },
+  {
+   "id": 6,
+   "name": "运动场周边",
+   "areaType": "运动场",
+   "centerLng": 112.4651,
+   "centerLat": 23.0508,
+   "radius": 170,
+   "description": "运动场围网与周边草地，视野开阔，常见麻雀群与蜻蜓巡飞。",
+   "status": 1,
+   "obsCount": 298
+  }
+ ]
+}

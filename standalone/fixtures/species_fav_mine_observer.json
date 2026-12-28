@@ -1,0 +1,28 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": [
+  {
+   "id": 29,
+   "nameCn": "桂花",
+   "nameLatin": "Osmanthus fragrans",
+   "category": "植物",
+   "family": "木犀科",
+   "rarity": "常见",
+   "coverImage": "uploads/species/sp29_1.jpg",
+   "habitat": "花园、林荫道",
+   "favoriteTime": "2026-11-24 21:19:30"
+  },
+  {
+   "id": 5,
+   "nameCn": "大红蛱蝶",
+   "nameLatin": "Vanessa indica",
+   "category": "昆虫",
+   "family": "蛱蝶科",
+   "rarity": "常见",
+   "coverImage": "uploads/species/sp5_1.jpg",
+   "habitat": "花坛、林缘、墙边",
+   "favoriteTime": "2026-11-07 21:19:30"
+  }
+ ]
+}

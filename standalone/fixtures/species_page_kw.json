@@ -1,0 +1,72 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "total": 3,
+  "pages": 1,
+  "current": 1,
+  "size": 10,
+  "records": [
+   {
+    "id": 1,
+    "nameCn": "菜粉蝶",
+    "nameLatin": "Pieris rapae",
+    "category": "昆虫",
+    "family": "粉蝶科",
+    "aliases": "白粉蝶,菜青虫",
+    "habitat": "菜地、花坛、草坪边缘",
+    "appearance": "成虫体长16~20毫米，翅白色，前翅顶角有黑斑，翅反面淡黄绿色；幼虫青绿色，俗称菜青虫",
+    "protectionLevel": "无",
+    "rarity": "常见",
+    "description": "菜粉蝶是校园里最常见的蝴蝶之一，几乎全年可见，喜在菜地与花坛间低飞访花。幼虫取食十字花科植物，是观察昆虫变态发育的入门物种。",
+    "coverImage": "uploads/species/sp1_1.jpg",
+    "aiClassIndex": 324,
+    "viewCount": 94,
+    "status": 1,
+    "createTime": "2026-12-27 21:19:29",
+    "updateTime": "2026-12-28 10:30:35",
+    "obsCount": 44
+   },
+   {
+    "id": 31,
+    "nameCn": "油菜",
+    "nameLatin": "Brassica napus",
+    "category": "植物",
+    "family": "十字花科",
+    "aliases": "芸薹",
+    "habitat": "菜地、试验田",
+    "appearance": "一年生草本，基生叶羽状分裂，花鲜黄色、四瓣，总状花序",
+    "protectionLevel": "无",
+    "rarity": "常见",
+    "description": "油菜是重要的油料作物，春季成片花开，是菜粉蝶等昆虫的主要蜜源与寄主植物。",
+    "coverImage": "uploads/species/sp31_1.jpg",
+    "aiClassIndex": 984,
+    "viewCount": 288,
+    "status": 1,
+    "createTime": "2026-12-27 21:19:29",
+    "updateTime": "2026-12-27 22:04:02",
+    "obsCount": 33
+   },
+   {
+    "id": 37,
+    "nameCn": "紫薇",
+    "nameLatin": "Lagerstroemia indica",
+    "category": "植物",
+    "family": "千屈菜科",
+    "aliases": "痒痒树,百日红",
+    "habitat": "花园、行道树",
+    "appearance": "落叶小乔木，树皮光滑，花圆锥花序，紫红色或粉红色，花期6~9月",
+    "protectionLevel": "无",
+    "rarity": "常见",
+    "description": "紫薇花期长达百日，故名百日红，树皮光滑，轻挠树干枝叶会颤动，俗称“痒痒树”。",
+    "coverImage": "uploads/species/sp37_1.jpg",
+    "aiClassIndex": null,
+    "viewCount": 306,
+    "status": 1,
+    "createTime": "2026-12-27 21:19:29",
+    "updateTime": "2026-12-27 22:04:02",
+    "obsCount": 32
+   }
+  ]
+ }
+}

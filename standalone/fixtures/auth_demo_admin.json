@@ -1,0 +1,22 @@
+{
+ "code": 200,
+ "msg": "操作成功",
+ "data": {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFETUlOIiwianRpIjoiMmUzYmRlNzE1NGMyNDcwNTkwZTU1ZTdiM2M0ZjVjODUiLCJpYXQiOjE3OTg0MjY1ODYsImV4cCI6MTc5ODQ2OTc4Nn0.9PuA_yPXtd7brc0nwmYSmXx0Dipbh1l9JjmvC_1Wgks",
+  "user": {
+   "id": 1,
+   "username": "admin",
+   "nickname": "黄志锐",
+   "avatar": "",
+   "role": "ADMIN",
+   "email": "2412402180212@stu.gdpi.edu.cn",
+   "phone": "13427521283",
+   "bio": "组长，负责架构设计、AI 模块与系统管理",
+   "points": 53,
+   "status": 1,
+   "lastLoginTime": "2026-12-28 10:13:36",
+   "lastLoginIp": "0:0:0:0:0:0:0:1",
+   "createTime": "2026-03-18 21:19:29"
+  }
+ }
+}
