@@ -72,8 +72,9 @@ onShow(() => {
 </script>
 
 <style scoped>
-.nav-inner { display: flex; align-items: center; }
-.nav-clear { margin-left: auto; font-size: 13px; color: #1f7a5a; padding: 6px 8px; flex: none; }
+.nav-inner { height: 46px; display: flex; align-items: center; position: relative; padding: 0 12px; }
+.nav-back { width: 36px; flex: none; font-size: 24px; color: var(--ink); }
+.nav-clear { width: 56px; margin-left: auto; text-align: right; font-size: 13px; color: #1f7a5a; padding: 6px 0; flex: none; }
 .ws-card { margin: 12px 14px 0; padding: 14px; }
 .ws-row { display: flex; align-items: center; gap: 8px; }
 .ws-dot { width: 8px; height: 8px; border-radius: 50%; background: #d1a54b; }

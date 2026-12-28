@@ -7,10 +7,10 @@
             <div class="qr-wrap"><img :src="connectQrImg" alt="服务器连接二维码" /></div>
             <div class="addr-row">
               <span class="addr-label">服务器地址：</span>
-              <el-select v-if="lan.candidates && lan.candidates.length > 1" v-model="selectedUrl" size="small" style="width: 220px" @change="renderQr">
-                <el-option v-for="c in lan.candidates" :key="c.url" :label="c.url" :value="c.url" />
+              <el-select v-model="selectedUrl" size="small" style="width: 280px" filterable allow-create default-first-option @change="renderQr">
+                <el-option label="http://127.0.0.1:8080（USB 数据线直连）" value="http://127.0.0.1:8080" />
+                <el-option v-for="c in (lan.candidates || [])" :key="c.url" :label="c.url + '（Wi-Fi 局域网）'" :value="c.url" />
               </el-select>
-              <b v-else class="addr">{{ selectedUrl }}</b>
               <el-button size="small" link type="primary" @click="copyUrl">复制</el-button>
             </div>
             <ol class="steps">
@@ -19,8 +19,9 @@
               <li>对准上方二维码扫描，App 将自动填入地址、切换到<strong>联网模式</strong>并测试连通。</li>
             </ol>
             <div class="usb-tip">
-              提示：若校园网隔离导致手机连不上 Wi-Fi，可用数据线连接电脑，执行
-              <code>adb reverse tcp:8080 tcp:8080</code> 后在 App 填 <code>http://127.0.0.1:8080</code> 直连电脑。
+              提示：当前若校园网隔离导致手机连不上 Wi-Fi（已实测拦截局域网互访），用数据线连接电脑并执行
+              <code>adb reverse tcp:8080 tcp:8080</code> 后，在上方下拉框选择 <code>http://127.0.0.1:8080（USB 数据线直连）</code>
+              生成直连二维码给手机扫描即可；也可以直接在输入框输入手机热点等其他自定义地址回车生成。
             </div>
           </template>
           <div v-else class="empty">正在读取服务器局域网地址…</div>
