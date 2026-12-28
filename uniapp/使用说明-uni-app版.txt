@@ -1,0 +1,67 @@
+《虫鸣鸟迹》移动端 uni-app（Vue 3）版本 —— 使用说明
+========================================================
+
+一、这个目录里是什么
+  虫鸣鸟迹-H5-uni-app版.zip
+    uni-app（Vue 3）工程编译出来的 H5 发行包（含 assets、static、index.html），
+    解压后是一个纯静态网站：用任意静态服务器托管即可在手机/电脑浏览器打开。
+    源码在 03_源代码 压缩包内的 uniapp/ 目录（E:\chirptrail\uniapp）。
+
+二、怎么运行（H5 版）
+  1. 解压 zip，例如解压到 E:\chirptrail-h5\ ；
+  2. 在该目录执行（Python 3 任意版本均可）：
+       python -m http.server 5199
+  3. 浏览器（推荐 Chrome/Edge，手机可用同一局域网 IP）访问：
+       http://127.0.0.1:5199/
+     手机访问时把 127.0.0.1 换成电脑的局域网 IP（如 http://192.168.1.10:5199/）。
+  注意：不能直接双击 index.html 打开（file:// 协议下浏览器会拦截模块脚本），必须经 HTTP 服务访问。
+
+三、两种运行模式（登录页底部可点击切换，状态保存在浏览器 localStorage）
+  1. 联网模式（默认）
+     - 请求后端 http://127.0.0.1:8080（Java Servlet + MySQL + Ollama 在线后端），
+       真机/手机浏览器请点登录页底部“服务器地址”改为电脑的局域网 IP；
+     - 账号：管理员 admin / 审核专家 expert / 观测员 xianghz 等，演示账号默认密码 123456；
+       也可点“管理员 / 审核专家 / 观测员”一键演示登录（调用 /api/auth/demo-login）。
+  2. 离线单机模式（无需电脑后端）
+     - 登录页点“当前：…点击切换”切到离线单机模式（写入 localStorage ct_uni_local=1）；
+     - 内置 12 份种子数据（用户、物种、区域、活动、公告、观测等，来源同安卓单机版），
+       数据读写走本地适配器 common/local/adapter.js，新增观测、图片、会话等保存在浏览器 IndexedDB；
+     - AI：检测到端侧桥 window.CtNative（安卓单机版壳）时走端侧 ONNX 识物 / llama.cpp 对话与润色；
+       普通浏览器无端侧桥时自动退化为规则识别（按图片文件名/关键词匹配物种名，再按观测热度补齐 3 个候选）与模板问答，并在界面注明“规则兜底 / 离线模板回答”；
+     - 演示账号：xianghz / 123456（观测员），其他演示账号同样为 123456。
+
+四、页面清单（11 个，均用 Vue 3 组合式写法，自写组件与样式，无第三方 UI 库）
+  登录 login、首页 home、AI 识物 identify、AI 问答 chat、观测活动 activities、活动详情 activity-detail、
+  物种图鉴 species、物种详情 species-detail、我的观测 my-obs、校园公告 notices、我的 mine。
+
+五、如何重新编译 / 打包成手机 App
+  1. 用 HBuilderX（已解压到 E:\tools\HBuilderX\HBuilderX.exe）导入工程 E:\chirptrail\uniapp；
+  2. H5：菜单「运行 → 运行到浏览器」或「发行 → 网站-PC Web 或手机 H5」，产物输出到 unpackage\dist\build\h5；
+  3. 安卓 App：菜单「发行 → 原生 App-云打包」（需登录 DCloud 账号，选择 Android 后等待云端出包），
+     或「发行 → 原生 App-本地打包」配合离线 SDK；打包后的 APK 可安装到安卓手机（Android 5.0+）。
+     本交付包内的“虫鸣鸟迹-安卓单机版-v1.0.0.apk”是上一代原生单机版，与本 uni-app 版共用同一套种子数据与端侧 AI 桥。
+
+六、命令行编译（不登录 HBuilderX 时，用内置编译器直接出 H5 包）
+  set TEMP=E:\temp & set TMP=E:\temp
+  cd /d E:\tools\HBuilderX\plugins\uniapp-cli-vite
+  set UNI_PLATFORM=h5
+  set UNI_INPUT_DIR=E:\chirptrail\uniapp
+  set UNI_OUTPUT_DIR=E:\temp\uni-dist-new    （必须是新目录或空目录，编译器会先清空输出目录）
+  set NODE_ENV=production
+  E:\tools\HBuilderX\plugins\node\node.exe node_modules\@dcloudio\vite-plugin-uni\bin\uni.js build
+  构建完成后把 UNI_OUTPUT_DIR 下的文件复制到 unpackage\dist\build\h5 即可。
+
+七、自动化验证
+  脚本：uniapp\tools\test_uni_h5.py（Playwright + Edge，用 D:\python3.12\python.exe 运行）
+    set UNI_BASE=http://localhost:5173        （开发服务）
+  set UNI_BASE=http://127.0.0.1:5199        （发行包）
+    python tools\test_uni_h5.py
+  覆盖：登录（离线模式）→ 首页 → 物种图鉴/详情/生成 AI 科普 → AI 识物选图上传/候选/提交 →
+        我的观测/详情 → AI 问答 → 活动/详情 → 公告 → 我的/关于；截图输出到 uniapp\shots\。
+  实测结果：离线发行版全流程通过、控制台零报错；联网模式冒烟通过（demo 登录、首页、物种 47、活动、公告、我的均来自在线后端）。
+
+八、常见问题
+  - 联网模式提示“网络异常/请求失败”：确认 E:\tools\apache-tomcat-9.0.125 与 MySQL 已启动、8080 端口可达，
+    或在登录页底部修改“服务器地址”；
+  - 手机浏览器访问不到电脑：确认手机和电脑在同一 Wi-Fi，且 Windows 防火墙放行 5199 / 8080 端口；
+  - 离线模式上传的图片看得到但换浏览器就没了：图片存在浏览器 IndexedDB 中，换浏览器/清缓存会清空，属正常。
