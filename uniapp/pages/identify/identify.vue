@@ -123,7 +123,7 @@
 import { computed, reactive, ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import http, { uploadImage } from '../../common/http'
-import { CATEGORIES, CATEGORY_COLORS, pct } from '../../common/store'
+import { CATEGORIES, CATEGORY_COLORS, pct, imgUrl } from '../../common/store'
 import { isLocal } from '../../common/config'
 import { toast } from '../../common/nav'
 import TabBar from '../../components/TabBar.vue'
@@ -163,10 +163,7 @@ const weatherIdx = computed(() => { const i = WEATHERS.indexOf(weather.value); r
 const local = isLocal()
 
 function showImg(u) {
-  if (!u) return ''
-  const s = String(u)
-  if (s.startsWith('data:') || /^https?:\/\//.test(s)) return s
-  return s
+  return imgUrl(u)
 }
 function errMsg(e, dft) { return (e && e.msg) || dft }
 function srcCn(s) { return { IMAGE: '图像模型', LLM: '大模型推荐', RULE: '规则兜底' }[s] || s || '模型' }
