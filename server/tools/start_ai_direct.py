@@ -114,9 +114,19 @@ def main():
 
     # 3. 若需手机数据线直连，配置 adb reverse（可选）
     adb = shutil.which("adb")
+    if not adb:
+        for cand in (
+            r"E:\android-sdk\platform-tools\adb.exe",
+            os.path.expandvars(r"%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"),
+        ):
+            if os.path.isfile(cand):
+                adb = cand
+                break
     if adb:
         try:
-            subprocess.run([adb, "reverse", "tcp:8080", "tcp:8080"], timeout=10, capture_output=True)
+            r = subprocess.run([adb, "reverse", "tcp:8080", "tcp:8080"], timeout=10, capture_output=True)
+            if r.returncode == 0:
+                print("已配置手机 USB 直连端口转发：adb reverse tcp:8080 tcp:8080", flush=True)
         except Exception:
             pass
 
