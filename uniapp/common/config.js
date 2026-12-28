@@ -11,7 +11,15 @@ export function hasNativeBridge() {
 export function isLocal() {
   if (hasNativeBridge()) return true
   if (isLocalFlagFromEnv()) return true
-  try { return (localStorage.getItem(LOCAL_KEY) || '0') === '1' } catch (e) { return false }
+  try {
+    const v = localStorage.getItem(LOCAL_KEY)
+    if (v !== null) return v === '1'
+  } catch (e) { return false }
+  // App 端首次安装未显式选择时默认离线单机（开箱即用）；H5 默认联网模式
+  // #ifdef APP-PLUS
+  return true
+  // #endif
+  return false
 }
 
 export function setLocal(v) {

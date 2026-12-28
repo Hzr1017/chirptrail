@@ -37,20 +37,40 @@
 五、如何重新编译 / 打包成手机 App
   1. 用 HBuilderX（已解压到 E:\tools\HBuilderX\HBuilderX.exe）导入工程 E:\chirptrail\uniapp；
   2. H5：菜单「运行 → 运行到浏览器」或「发行 → 网站-PC Web 或手机 H5」，产物输出到 unpackage\dist\build\h5；
-  3. 安卓 App：菜单「发行 → 原生 App-云打包」（需登录 DCloud 账号，选择 Android 后等待云端出包），
-     或「发行 → 原生 App-本地打包」配合离线 SDK；打包后的 APK 可安装到安卓手机（Android 5.0+）。
-     本交付包内的“虫鸣鸟迹-安卓单机版-v1.0.0.apk”是上一代原生单机版，与本 uni-app 版共用同一套种子数据与端侧 AI 桥。
+  3. 安卓 App（已完成云打包，可直接安装）：
+     - 成品安装包已生成：
+       · 交付目录：09_桌面软件与移动端App\虫鸣鸟迹-uni-app版-v1.0.0.apk（34.28 MB）
+       · 便捷副本：E:\虫鸣鸟迹-uni-app版-v1.0.0.apk
+       · 工程归档：E:\chirptrail\uniapp\unpackage\release\apk\虫鸣鸟迹-uni-app版-v1.0.0.apk
+     - 安装方法：把 APK 传到安卓手机（Android 5.0+）直接点击安装（或手机连电脑开 USB 调试后执行
+       adb install 虫鸣鸟迹-uni-app版-v1.0.0.apk）。云打包过程本身不需要连接手机。
+     - 模式说明：App 首次安装默认进入“离线单机模式”（内置种子数据，开箱即用，识物/问答用规则与模板兜底）；
+       登录页底部点“当前：…· 点击切换”可切到联网模式，再点“服务器地址”改为电脑局域网 IP
+       （如 http://192.168.1.100:8080，电脑需先启动在线后端，如双击 虫鸣鸟迹.exe），同一 Wi-Fi 下即可连后端。
+       H5 版默认是联网模式，登录页底部同样可切。
+     - 与上一代“虫鸣鸟迹-安卓单机版-v1.0.0.apk”的区别：本包是 uni-app 跨端版（标准 uni-app 运行时，
+       不含原生 llama.cpp 插件，离线 AI 走规则/模板兜底，AI 问答体验需大模型请用上一代单机版 APK）。
+
+  重新云打包（命令行一键脚本，已自动处理下面所有坑）：
+     D:\python3.12\python.exe E:\chirptrail\uniapp\tools\cloud_pack.py
+     该脚本会：① 从注册表重建干净系统 PATH，剔除 WorkBuddy 沙箱注入的 NODE_OPTIONS / ELECTRON_RUN_AS_NODE；
+              ② 重启全新 HBuilderX（并把 stdin/stdout/stderr 重定向到文件，避免父进程退出后句柄失效）；
+              ③ 用云端证书提交打包；④ 自动消耗 1 次临时下载次数把 APK 下载到 unpackage\release\apk\。
+  手动命令行参数（如直接在 HBuilderX 图形界面点“发行 → App-Android/iOS-云打包”）：
+     - 若提示“当前工作目录包含中文”：在打包目录弹窗选择纯英文目录（如 E:\chongjiniaoming，或修改
+       %APPDATA%\HBuilder X\prefs 中 [General] AndroidPackWork=E:/chongjiniaoming）。
+     - 若项目根目录被误加 package.json / vite.config.mjs：HBuilderX 原生工程不要放这两个文件，否则会被当成
+       npm CLI 工程编译失败（本工程已移出）。
+     - 若在脚本/AI 会话中调 HBuilderX 命令行打包：必须清除环境变量 NODE_OPTIONS 和 ELECTRON_RUN_AS_NODE，
+       否则会报“开始编译 → 0.03 秒编译失败”。
+
   本课程设计环境的云打包参数（已配置）：
-     DCloud 账号 3082343412@qq.com（HBuilderX 中已登录）
+     DCloud 账号 3082343412@qq.com（HBuilderX 中已登录并绑定手机号）
      AppID：__UNI__A1C8AFC（已写入 manifest.json，勿随意“重新获取”，否则会更换应用标识）
      Android 包名：com.chirptrail.uniapp
      证书：云端证书（--android.androidpacktype 3；DCloud 已停用公共测试证书，新应用不可再用 1）
-     命令行提交：cli.exe pack --project E:/chirptrail/uniapp --platform android
-                 --android.packagename com.chirptrail.uniapp --android.androidpacktype 3 --ignoreWarnings true
      依赖插件（已装到 E:\tools\HBuilderX\plugins）：amazon-corretto、launcher、launcher-tools、
-                 node_modules、app-safe-pack；首次提交前需重启 HBuilderX 让插件生效。
-     注意：DCloud 要求账号在 https://dev.dcloud.net.cn/pages/user/info 绑定手机号后才能提交云打包，
-           若报“尚未绑定手机号”，请先在网页端用同一账号完成绑定，再回到 HBuilderX 重新提交。
+                 node_modules、app-safe-pack。
 
 六、命令行编译（不登录 HBuilderX 时，用内置编译器直接出 H5 包）
   set TEMP=E:\temp & set TMP=E:\temp

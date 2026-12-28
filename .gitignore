@@ -41,3 +41,7 @@ local.properties
 uniapp/unpackage/
 uniapp/shots/
 uniapp/.hbuilderx/
+
+# Node 依赖与 Python 缓存（含 uniapp/node_modules 目录联接）
+node_modules/
+__pycache__/
