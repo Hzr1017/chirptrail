@@ -76,6 +76,7 @@
     <view class="mode-box">
       <text class="mode-line" @click="toggleMode">当前：{{ localMode ? '离线单机模式（内置数据 + 规则兜底 AI）' : '联网模式（' + base + '）' }} · 点击切换</text>
       <text v-if="!localMode" class="mode-line" @click="editBase">服务器地址：{{ base }}（点击修改，真机请填电脑局域网 IP）</text>
+      <text class="scan-line" @click="scanOrConnect">扫一扫连接电脑 / 授权电脑登录（支持扫码或手动输入）</text>
     </view>
 
     <view class="lg-foot">
@@ -87,10 +88,12 @@
 
 <script setup>
 import { reactive, ref } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onUnload } from '@dcloudio/uni-app'
 import http from '../../common/http'
 import { store } from '../../common/store'
 import { apiBase, isLocal, setApiBase, setLocal } from '../../common/config'
+import { scanOrConnect } from '../../common/scan'
+import { startPush } from '../../common/push'
 
 const mode = ref('login')
 const loading = ref(false)
@@ -114,6 +117,7 @@ async function loadCaptcha() {
   } catch (e) { /* ignore */ }
 }
 function go() {
+  startPush()
   const url = redirect && redirect.indexOf('/pages/') === 0 ? redirect : '/pages/home/home'
   uni.reLaunch({ url })
 }
@@ -183,7 +187,21 @@ function editBase() {
   })
 }
 
+function refreshOnlineMeta() {
+  localMode.value = isLocal()
+  base.value = apiBase()
+  if (!localMode.value) {
+    http.get('/api/public/config', { silent: true }).then((r) => {
+      captchaEnabled.value = r.data.captchaEnabled !== false
+      demoMode.value = r.data.demoMode === true
+      store.config = r.data
+      if (captchaEnabled.value) loadCaptcha()
+    }).catch(() => {})
+  }
+}
+
 onLoad((q) => {
+  uni.$on('ct_server_changed', refreshOnlineMeta)
   redirect = (q && q.redirect) || ''
   if (store.token) { go(); return }
   http.get('/api/public/config', { silent: true }).then((r) => {
@@ -192,8 +210,9 @@ onLoad((q) => {
     store.config = r.data
     if (captchaEnabled.value) loadCaptcha()
     if (demoMode.value) { form.username = 'xianghz'; form.password = '123456' }
-  }).catch(() => { if (localMode.value) loadCaptcha() })
+    }).catch(() => { if (localMode.value) loadCaptcha() })
 })
+onUnload(() => { uni.$off('ct_server_changed', refreshOnlineMeta) })
 </script>
 
 <style scoped>
@@ -223,5 +242,6 @@ onLoad((q) => {
 .hint { display: block; margin: 12px 22px 0; font-size: 11.5px; color: var(--ink3); line-height: 1.6; text-align: center; }
 .mode-box { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .mode-line { font-size: 11px; color: #6f8f82; text-align: center; padding: 2px 6px; }
+.scan-line { margin-top: 6px; font-size: 12px; color: #1f7a5a; font-weight: 600; background: #eaf6ef; border-radius: 16px; padding: 7px 14px; }
 .lg-foot { margin-top: auto; text-align: center; color: #9fb7ac; font-size: 11.5px; line-height: 1.7; padding-top: 26px; display: flex; flex-direction: column; align-items: center; }
 </style>

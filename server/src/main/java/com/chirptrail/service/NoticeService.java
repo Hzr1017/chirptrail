@@ -42,7 +42,11 @@ public final class NoticeService {
         int tp = top == null ? 0 : top;
         Validate.isTrue(st == 0 || st == 1, "公告状态不合法");
         Validate.isTrue(tp == 0 || tp == 1, "置顶标记不合法");
-        return NoticeDao.insert(title.trim(), content.trim(), type, st, tp, createBy);
+        long id = NoticeDao.insert(title.trim(), content.trim(), type, st, tp, createBy);
+        if (st == 1) {
+            try { com.chirptrail.push.PushHub.pushNoticeCreated(id, title.trim(), type); } catch (Exception ignored) { }
+        }
+        return id;
     }
 
     public static void update(long id, String title, String content, String type, Integer status, Integer top) {

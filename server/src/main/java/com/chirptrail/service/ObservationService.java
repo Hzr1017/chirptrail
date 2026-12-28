@@ -62,7 +62,9 @@ public final class ObservationService {
             ImageDao.bindObservation(f.imageIds, newId);
             return newId;
         });
-        return detail(id, userId, true);
+        Map<String, Object> saved = detail(id, userId, true);
+        try { com.chirptrail.push.PushHub.pushObservationCreated(saved); } catch (Exception ignored) { }
+        return saved;
     }
 
     // ------------------------------------------------------------ 修改 / 重提

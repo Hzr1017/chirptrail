@@ -205,7 +205,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { aiApi, auditApi, obsApi, speciesApi } from '@/api'
@@ -352,10 +352,17 @@ async function doBatch() {
   } catch (e) { /* ignore */ } finally { batchLoading.value = false }
 }
 
+function onPushEvent(e) {
+  const t = e.detail?.type
+  if (t === 'observation.created' || t === 'observation.audit-changed') load()
+}
+
 onMounted(async () => {
+  window.addEventListener('ct-push', onPushEvent)
   load()
   try { const r = await speciesApi.list(''); speciesOptions.value = r.data || [] } catch (e) { /* ignore */ }
 })
+onBeforeUnmount(() => window.removeEventListener('ct-push', onPushEvent))
 </script>
 
 <style scoped>

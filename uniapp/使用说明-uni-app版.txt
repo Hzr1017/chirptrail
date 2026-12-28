@@ -30,9 +30,10 @@
        普通浏览器无端侧桥时自动退化为规则识别（按图片文件名/关键词匹配物种名，再按观测热度补齐 3 个候选）与模板问答，并在界面注明“规则兜底 / 离线模板回答”；
      - 演示账号：xianghz / 123456（观测员），其他演示账号同样为 123456。
 
-四、页面清单（11 个，均用 Vue 3 组合式写法，自写组件与样式，无第三方 UI 库）
+四、页面清单（12 个，均用 Vue 3 组合式写法，自写组件与样式，无第三方 UI 库）
   登录 login、首页 home、AI 识物 identify、AI 问答 chat、观测活动 activities、活动详情 activity-detail、
-  物种图鉴 species、物种详情 species-detail、我的观测 my-obs、校园公告 notices、我的 mine。
+  物种图鉴 species、物种详情 species-detail、我的观测 my-obs、校园公告 notices、我的 mine、实时消息 messages。
+  另：manifest.json 已声明 app-plus.modules 包含 Barcode（扫码模块）及 CAMERA 权限，支持真机摄像头扫码。
 
 五、如何重新编译 / 打包成手机 App
   1. 用 HBuilderX（已解压到 E:\tools\HBuilderX\HBuilderX.exe）导入工程 E:\chirptrail\uniapp；
@@ -96,3 +97,39 @@
     或在登录页底部修改“服务器地址”；
   - 手机浏览器访问不到电脑：确认手机和电脑在同一 Wi-Fi，且 Windows 防火墙放行 5199 / 8080 端口；
   - 离线模式上传的图片看得到但换浏览器就没了：图片存在浏览器 IndexedDB 中，换浏览器/清缓存会清空，属正常。
+
+九、多端实时互联（本次新增：WebSocket 实时互推 + 扫码配对 + 手机扫码登录电脑）
+  前提：手机与电脑处于同一局域网（同一 Wi-Fi），电脑已启动 MySQL 与 Tomcat（8080），手机 App 切到「联网模式」
+  且服务器地址指向电脑局域网地址（例如 http://10.121.193.115:8080）。也可用数据线执行 adb reverse tcp:8080 tcp:8080 后填 http://127.0.0.1:8080。
+
+  1. 实时审核与消息互推（WebSocket 双向推送）
+     - 后端新增 WebSocket 端点 /ws/push（JWT query 参数鉴权，支持 since 断线重连补发，25s ping/pong 心跳）；
+     - 手机端 common/push.js 自动维持长连接并持久化消息队列（ct_uni_push_items / ct_uni_push_seq，上限 50 条）：
+       · 专家在电脑审核通过/驳回后，提交人手机立即弹出 uni.showModal 审核结果（通过积分或驳回理由）；
+       · 电脑发布已发布公告时，在线手机立即收到公告提醒（点「查看」跳转公告页）；
+       · 登录成功后自动启动推送，「我的」页显示「实时消息」未读红标与「实时消息」消息中心页（第 12 个页面）。
+     - 电脑网页端（Vue3 + Element Plus）同步增强：
+       · 新观测上报时右下角弹出可点击通知卡片（点击直达 /audit），审核工作台列表自动刷新；
+       · 顶栏新增消息铃铛与未读角标、消息列表面板，侧栏待审数量实时更新；
+       · 电脑端发布已发布公告后即时收到在线广播回执提示。
+
+  2. 扫码配对（手机连接电脑服务器）
+     - 电脑网页右上角点击「手机互联」→「连接电脑服务器」Tab，显示二维码（内容为 {"t":"connect","url":"http://<ip>:8080"}），
+       可切换候选局域网 IP（已自动排除 VMware/Hyper-V 等虚拟网卡）或复制地址；
+     - 手机登录页点击「扫一扫连接电脑 / 授权电脑登录」（或「我的」页「扫一扫」），选摄像头扫码（无摄像头环境也可选手动输入）；
+       扫码后自动设置 apiBase、切到联网模式并请求 /api/public/config 验证连通性，弹出连接结果提示。
+
+  3. 手机扫码登录电脑网页端（票据制，一次性消费）
+     - 电脑登录页切到「手机扫码登录」或「手机互联」弹窗扫码登录 Tab：调用 POST /api/auth/qr/ticket 生成 120 秒票据
+       并渲染 {"t":"login","ticket":"..."} 二维码，每 1.5 秒轮询 /api/auth/qr/status；
+     - 已登录手机扫码后依次调用 POST /api/auth/qr/scan（页面变「手机已扫码」遮罩）和 /api/auth/qr/confirm（弹窗确认授权）；
+     - 确认后电脑首次轮询到 CONFIRMED，后端用 JwtUtil 为电脑新签发独立 JWT 并返回 {token, user}，一次性消费票据，
+       前端 store.setAuth 保存后自动进入工作台，双方会话互不挤下线；过期二维码点击可刷新重生成。
+
+  4. 新增接口与自动化测试
+     - 新增接口（SyncController 注册）：/api/auth/qr/ticket、/api/auth/qr/status、/api/auth/qr/scan、/api/auth/qr/confirm、
+       /api/public/lan-info、/api/push/status；二维码工具函数在 uniapp/common/scan.js，推送客户端在 uniapp/common/push.js。
+     - 后端需全量重编译（含 WebSocket 类）并重启 Tomcat，且 SpaFallbackFilter 已放行 /ws/ 路径；PC 前端需重新 vite build 部署。
+     - 端到端测试：server/test/sync_e2e.py（依赖 websocket-client，测试 WebSocket 双端推送、票据扫码登录状态机、
+       局域网 IP 探测、公告广播与断线重连补发），实测结果 PASS=17 FAIL=0，记录见 docs/sync_e2e_output.txt。
+     - 相关实拍截图：docs/screenshots/pc_link（7 张电脑端）与 docs/screenshots/mobile_uniapp/u14~u17（4 张 uni-app H5 运行实拍）。

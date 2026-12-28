@@ -42,7 +42,17 @@
           <p>登录后即可上报观测、参与审核与体验 AI 能力</p>
         </div>
 
-        <el-form ref="formRef" :model="form" :rules="rules" label-position="top" size="large" @keyup.enter="submit">
+        <div class="mode-switch">
+          <button type="button" :class="{ on: loginMode === 'pwd' }" @click="loginMode = 'pwd'">账号密码登录</button>
+          <button type="button" :class="{ on: loginMode === 'qr' }" @click="loginMode = 'qr'">手机扫码登录</button>
+        </div>
+
+        <div v-if="loginMode === 'qr'" class="qr-box">
+          <QrLoginPanel @success="onQrAuth" />
+          <p class="hint muted small" style="margin-top: 8px; text-align:center">打开已登录的虫鸣鸟迹手机 App「扫一扫」，确认后免账号密码登录电脑端</p>
+        </div>
+
+        <el-form v-show="loginMode === 'pwd'" ref="formRef" :model="form" :rules="rules" label-position="top" size="large" @keyup.enter="submit">
           <el-form-item label="账号" prop="username">
             <el-input v-model.trim="form.username" placeholder="请输入账号" :prefix-icon="User" clearable autocomplete="username" />
           </el-form-item>
@@ -109,10 +119,12 @@ import { ElMessage } from 'element-plus'
 import { User, Lock, Key } from '@element-plus/icons-vue'
 import { authApi, publicApi } from '@/api'
 import { useUserStore } from '@/stores/user'
+import QrLoginPanel from '@/components/QrLoginPanel.vue'
 
 const router = useRouter()
 const route = useRoute()
 const store = useUserStore()
+const loginMode = ref('pwd')
 
 const feats = [
   { i: '📷', t: '拍照即上报', d: '手机或电脑上传照片，自动带入时间、区域与 AI 候选' },
@@ -141,6 +153,11 @@ async function loadCaptcha() {
     captcha.image = r.data.image
     captcha.tip = r.data.tip
   } catch (e) { /* 验证码加载失败时保持旧图 */ }
+}
+
+async function onQrAuth(auth) {
+  store.setAuth(auth)
+  await afterLogin()
 }
 
 async function afterLogin() {
@@ -234,7 +251,11 @@ onMounted(async () => {
 .leaf-2 { width: 130px; height: 130px; right: 70px; bottom: 40px; transform: rotate(-24deg); background: linear-gradient(135deg, rgba(244, 201, 93, .18), rgba(244, 201, 93, 0)); }
 
 .form-head h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
-.form-head p { margin: 0 0 22px; color: var(--ct-ink-3); font-size: 13px; }
+.form-head p { margin: 0 0 16px; color: var(--ct-ink-3); font-size: 13px; }
+.mode-switch { display: flex; background: #f1f6f3; border-radius: 10px; padding: 4px; margin-bottom: 16px; }
+.mode-switch button { flex: 1; border: none; background: transparent; padding: 8px 0; border-radius: 8px; cursor: pointer; font-size: 13px; color: #5c6f65; font-family: inherit; transition: all .15s; }
+.mode-switch button.on { background: #fff; color: #1f7a5a; font-weight: 700; box-shadow: 0 2px 8px rgba(20,80,60,.08); }
+.qr-box { padding: 2px 0 6px; }
 .cap-row { display: flex; gap: 10px; width: 100%; }
 .cap-row .el-input { flex: 1; }
 .cap-img { width: 116px; height: 40px; border-radius: 8px; overflow: hidden; border: 1px solid var(--ct-line); cursor: pointer; display: flex; align-items: center; justify-content: center; background: #f0f8f4; flex-shrink: 0; }

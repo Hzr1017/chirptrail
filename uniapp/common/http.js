@@ -3,7 +3,7 @@ import { apiBase, isLocal } from './config'
 import { localAdapter } from './local/adapter'
 import { pathToDataUrl } from './image'
 
-function getToken() {
+export function getToken() {
   try { return uni.getStorageSync('ct_m_token') || '' } catch (e) { return '' }
 }
 

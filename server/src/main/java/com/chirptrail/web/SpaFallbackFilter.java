@@ -32,6 +32,11 @@ public class SpaFallbackFilter implements Filter {
         String ctx = req.getContextPath();
         String path = uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
 
+        if (path.startsWith("/ws/") || path.equals("/ws")) {
+            chain.doFilter(req, resp);
+            return;
+        }
+
         // 仅处理浏览器的页面 GET 请求：接口、移动端、静态资源（带扩展名）与目录请求一律放行
         if (req.getMethod().equalsIgnoreCase("GET")
                 && !path.startsWith("/api/")

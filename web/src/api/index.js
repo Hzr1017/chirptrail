@@ -8,6 +8,10 @@ export const authApi = {
   register: (data) => request.post('/api/auth/register', data),
   logout: () => request.post('/api/auth/logout', {}, { silent: true }),
   me: () => request.get('/api/auth/me', { silent: true }),
+  qrTicket: () => request.post('/api/auth/qr/ticket', {}, { silent: true }),
+  qrStatus: (ticket) => request.get('/api/auth/qr/status', { params: { ticket }, silent: true }),
+  qrScan: (ticket) => request.post('/api/auth/qr/scan', { ticket }, { silent: true }),
+  qrConfirm: (ticket) => request.post('/api/auth/qr/confirm', { ticket }, { silent: true }),
   updateProfile: (data) => request.put('/api/auth/profile', data),
   changePassword: (data) => request.put('/api/auth/password', data),
   updateAvatar: (url) => request.put('/api/auth/avatar', { url })
@@ -17,7 +21,12 @@ export const authApi = {
 export const publicApi = {
   config: () => request.get('/api/public/config', { silent: true }),
   notices: (limit = 6) => request.get('/api/public/notices', { params: { limit }, silent: true }),
-  notice: (id) => request.get(`/api/public/notices/${id}`, { silent: true })
+  notice: (id) => request.get(`/api/public/notices/${id}`, { silent: true }),
+  lanInfo: () => request.get('/api/public/lan-info', { silent: true })
+}
+
+export const pushApi = {
+  status: () => request.get('/api/push/status', { silent: true })
 }
 
 // ============================================================ 统计与大屏

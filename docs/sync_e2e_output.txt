@@ -1,0 +1,20 @@
+lan-info: 10.121.193.115 http://10.121.193.115:8080 qr: {"t":"connect","url":"http://10.121.193.115:8080"}
+[PASS] 局域网 IP 自动探测排除虚拟网卡 10.121.193.115
+[PASS] 连接二维码内容格式正确 
+[PASS] WebSocket 双端握手鉴权上线 online=2
+[PASS] 无效 Token 的 WebSocket 连接被拒绝 
+[PASS] PC 创建扫码登录票据 
+[PASS] 确认前票据状态为 PENDING 
+[PASS] 手机扫码后 PC 端状态变 SCANNED 
+[PASS] 手机确认后 PC 获取独立 JWT 并可用于鉴权 
+[PASS] 票据一次性消费（再次查询失效） 
+[PASS] 已消费票据不可重复授权 
+[PASS] multipart 图片上传成功 操作成功
+[PASS] 手机端提交观测成功 观测记录已提交，等待审核
+[PASS] 电脑管理端实时收到新上报推送 菜粉蝶
+[PASS] 手机端实时收到审核结果与理由推送 菜粉蝶
+[PASS] 测试观测记录已撤回清理 
+[PASS] 公告发布后电脑与手机同时实时收到广播 
+[PASS] 断线重连自动补发离线期间的公告 
+
+汇总：PASS=17 FAIL=0

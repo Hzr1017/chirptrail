@@ -48,6 +48,29 @@
           </div>
         </div>
         <div class="right">
+          <el-button round class="link-btn" @click="linkDialog = true">
+            <el-icon style="margin-right: 4px"><Iphone /></el-icon>手机互联
+          </el-button>
+          <el-popover placement="bottom-end" :width="340" trigger="click" @show="markAllRead">
+            <template #reference>
+              <el-badge :value="pushState.unread" :hidden="!pushState.unread" :max="99" class="bell-badge">
+                <el-button circle title="实时互联消息">
+                  <el-icon><Bell /></el-icon>
+                </el-button>
+              </el-badge>
+            </template>
+            <div class="push-head">
+              <b>实时互联消息</b>
+              <span class="ws-dot" :class="{ on: pushState.connected }">{{ pushState.connected ? '● 实时通道已连接' : '○ 连接中…' }}</span>
+            </div>
+            <el-scrollbar max-height="300px">
+              <div v-if="!pushState.items.length" class="push-empty">暂无推送消息</div>
+              <div v-for="it in pushState.items" :key="it.key" class="push-item" @click="onPushItemClick(it)">
+                <div class="push-item-top"><b>{{ it.title }}</b><span>{{ (it.time || '').slice(11, 16) }}</span></div>
+                <div class="push-item-desc">{{ it.desc }}</div>
+              </div>
+            </el-scrollbar>
+          </el-popover>
           <div class="today">
             <el-icon><Calendar /></el-icon><span>{{ todayText }}</span>
           </div>
@@ -84,23 +107,27 @@
         </router-view>
       </el-scrollbar>
     </section>
+    <MobileLinkDialog v-model="linkDialog" />
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 import { auditApi } from '@/api'
 import UserAvatar from '@/components/UserAvatar.vue'
+import MobileLinkDialog from '@/components/MobileLinkDialog.vue'
 import { ROLE_MAP as roleMap } from '@/utils/format'
+import { pushState, startPush, stopPush, markAllRead } from '@/utils/push'
 
 const route = useRoute()
 const router = useRouter()
 const store = useUserStore()
 const collapsed = ref(false)
 const pendingCount = ref(0)
+const linkDialog = ref(false)
 
 const activePath = computed(() => '/' + (route.path.split('/')[1] || 'dashboard'))
 
@@ -132,6 +159,7 @@ function onSelect() { /* 路由跳转由 el-menu router 模式完成 */ }
 async function onUserCmd(cmd) {
   if (cmd === 'logout') {
     await ElMessageBox.confirm('确定要退出登录吗？', '提示', { type: 'warning', confirmButtonText: '退出', cancelButtonText: '取消' })
+    stopPush()
     store.logout()
     router.push('/login')
     return
@@ -139,11 +167,28 @@ async function onUserCmd(cmd) {
   router.push('/' + cmd)
 }
 
+async function refreshPending() {
+  if (!store.isExpert) return
+  try { const r = await auditApi.queue({ page: 1, size: 1 }); pendingCount.value = r.data?.total || 0 } catch (e) { /* ignore */ }
+}
+function onCtPush(e) {
+  const t = e.detail?.type
+  if (t === 'observation.created' || t === 'observation.audit-changed') refreshPending()
+}
+function onPushItemClick(it) {
+  if (it.route) router.push(it.route)
+}
+
+watch(() => store.token, (tk) => { if (tk) startPush(tk); else stopPush() })
+
 onMounted(async () => {
+  startPush(store.token)
+  window.addEventListener('ct-push', onCtPush)
   store.refreshMe().catch(() => {})
-  if (store.isExpert) {
-    try { const r = await auditApi.queue({ page: 1, size: 1 }); pendingCount.value = r.data?.total || 0 } catch (e) { /* ignore */ }
-  }
+  refreshPending()
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('ct-push', onCtPush)
 })
 </script>
 
@@ -191,6 +236,17 @@ onMounted(async () => {
 .today { display: flex; align-items: center; gap: 6px; color: var(--ct-ink-2); font-size: 13px; }
 .screen-btn { background: linear-gradient(135deg, #1f7a5a, #2f9e6e); color: #fff; border: none; font-weight: 600; padding: 0 16px; height: 34px; }
 .screen-btn:hover { color: #fff; opacity: .92; }
+.link-btn { height: 34px; font-weight: 600; color: #1f7a5a; border-color: #b7dccb; background: #f2f9f5; }
+.bell-badge { display: inline-flex; }
+.push-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ct-line); font-size: 13px; }
+.ws-dot { font-size: 11px; color: #999; }
+.ws-dot.on { color: #2f9e6e; }
+.push-empty { text-align: center; color: var(--ct-ink-3); font-size: 12px; padding: 24px 0; }
+.push-item { padding: 8px 6px; border-bottom: 1px dashed #eef2ef; cursor: pointer; border-radius: 6px; }
+.push-item:hover { background: #f3f9f5; }
+.push-item-top { display: flex; justify-content: space-between; font-size: 12px; }
+.push-item-top span { color: #aaa; font-size: 11px; }
+.push-item-desc { font-size: 12px; color: #555; margin-top: 3px; line-height: 1.5; }
 .user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border-radius: 30px; cursor: pointer; transition: background .15s; }
 .user-chip:hover { background: var(--ct-green-soft); }
 .user-meta { display: flex; flex-direction: column; line-height: 1.2; }

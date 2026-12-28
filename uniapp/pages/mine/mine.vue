@@ -29,6 +29,14 @@
     </view>
 
     <view class="card menu">
+      <view class="m-item" @click="go('/pages/messages/messages')">
+        <text class="m-ico" style="background:#e6f6ee">🔔</text><text class="m-t">实时消息</text>
+        <text v-if="pushState.unread" class="unread-pill">{{ pushState.unread > 99 ? '99+' : pushState.unread }}</text>
+        <text class="m-sub">电脑审核 / 公告实时推送</text><text class="m-arr">›</text>
+      </view>
+      <view class="m-item" @click="scanOrConnect">
+        <text class="m-ico" style="background:#e8f1fb">📷</text><text class="m-t">扫一扫</text><text class="m-sub">连接电脑 / 授权电脑扫码登录</text><text class="m-arr">›</text>
+      </view>
       <view class="m-item" @click="go('/pages/my-obs/my-obs')">
         <text class="m-ico" style="background:#e6f6ee">📋</text><text class="m-t">我的观测</text><text class="m-sub">查看审核进度</text><text class="m-arr">›</text>
       </view>
@@ -120,6 +128,8 @@ import { store, imgUrl } from '../../common/store'
 import { isLocal, hasNativeBridge } from '../../common/config'
 import { go, goTab, confirm, okToast, toast } from '../../common/nav'
 import { hasNative, modelStatus } from '../../common/local/bridge'
+import { pushState, startPush, stopPush } from '../../common/push'
+import { scanOrConnect } from '../../common/scan'
 import TabBar from '../../components/TabBar.vue'
 
 const IS_LOCAL = isLocal()
@@ -178,11 +188,13 @@ async function logout() {
   const yes = await confirm('退出登录', '确定要退出当前账号吗？')
   if (!yes) return
   http.post('/api/auth/logout', {}, { silent: true }).catch(() => {})
+  stopPush()
   store.logout()
   uni.reLaunch({ url: '/pages/login/login' })
 }
 
 onShow(async () => {
+  startPush()
   if (!store.token) { uni.reLaunch({ url: '/pages/login/login' }); return }
   refreshModel()
   try { window.addEventListener('ct-model-changed', onModelEvent) } catch (e) { /* ignore */ }
@@ -217,6 +229,7 @@ onUnload(() => { try { window.removeEventListener('ct-model-changed', onModelEve
 .m-ico { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex: none; }
 .m-t { font-size: 14px; font-weight: 700; }
 .m-sub { flex: 1; text-align: right; font-size: 11.5px; color: var(--ink3); }
+.unread-pill { background: #e0564a; color: #fff; font-size: 10px; border-radius: 10px; padding: 0 6px; line-height: 16px; font-weight: 700; margin-left: 4px; }
 .m-arr { color: #b7c5be; font-size: 16px; }
 .logout-btn { width: calc(100% - 28px); margin: 18px 14px 0; height: 46px; border-radius: 23px; border: 1px solid #f0c9c4; background: #fff; color: #c0392b; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .ver { display: block; text-align: center; font-size: 11px; color: #a9b8b1; margin: 14px 0 8px; }

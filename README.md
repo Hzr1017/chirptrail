@@ -113,6 +113,13 @@ cd mobile && npm install && npm run build
 - **安卓客户端**：`launcher/android/`（系统 WebView 承载 `/m/` 的轻量原生壳），执行 `bash launcher/android/build_apk.sh` 仅借助 Android SDK build-tools 34（aapt2、javac、d8、zipalign、apksigner，无需 Gradle）产出已签名 APK `launcher/android/out/chirptrail-android-v1.0.0.apk`，支持 Android 7.0 及以上。首次启动输入启动器底部显示的地址（如 `192.168.1.100:8080`）后自动记住；支持图片选择上传、返回键回退与连接失败提示。
 - 重新打包所需环境：JDK 17（含 jpackage）、Android SDK `build-tools;34.0.0` 与 `platforms;android-34`（本机安装于 `E:/android-sdk`）。
 
+### 4.7 多端实时互联（WebSocket 推送 + 扫码配对 + 手机扫码登录电脑）
+
+- **实时审核与消息互推**：后端提供标准 WebSocket 端点 `/ws/push`（`ws/PushSocket.java` + `push/PushHub.java`，JWT 鉴权、`since` 断线重连补发、`ping/pong` 心跳）。观测上报实时通知审核组，审核结果实时推送给提交人（uni-app 端弹窗提示并写入「实时消息」消息中心，共 12 个页面），已发布公告全员广播。电脑网页端弹出可点击审核通知卡片、审核工作台自动刷新、顶栏铃铛显示未读消息与在线状态。
+- **扫码配对连接电脑**：电脑端「手机互联」弹窗展示局域网服务器二维码（`/api/public/lan-info` 自动排除 VMware/Hyper-V 虚拟网卡），手机端登录页或「我的」页「扫一扫」（或手动输入）解析后自动设置服务器地址并测试连通性；也支持 `adb reverse tcp:8080 tcp:8080` 数据线直连。
+- **手机扫码登录电脑网页**：电脑生成一次性票据二维码（`/api/auth/qr/ticket`，120 秒有效），手机扫码确认（`/qr/scan`、`/qr/confirm`）后，电脑轮询 `/api/auth/qr/status` 获取独立签发的 JWT 并自动登录。
+- **端到端测试**：`server/test/sync_e2e.py` 覆盖 WebSocket 双端推送、扫码票据状态机与一次性消费、虚拟网卡过滤、断线补发等，实测 `PASS=17 FAIL=0`（结果见 `docs/sync_e2e_output.txt`）。
+
 ## 5. 代码结构说明
 
 ### 5.1 后端（`server/src/main/java/com/chirptrail`）

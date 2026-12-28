@@ -15,6 +15,7 @@ import com.chirptrail.controller.PublicController;
 import com.chirptrail.controller.RegionController;
 import com.chirptrail.controller.SpeciesController;
 import com.chirptrail.controller.StatsController;
+import com.chirptrail.controller.SyncController;
 import com.chirptrail.controller.SystemController;
 import com.chirptrail.controller.UserController;
 import com.chirptrail.framework.Router;
@@ -48,6 +49,7 @@ public final class Routes {
         LogController.register(r);
         StatsController.register(r);
         SystemController.register(r);
+        SyncController.register(r);
         ROUTER = r;
         return r;
     }

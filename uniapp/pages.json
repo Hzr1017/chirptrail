@@ -66,6 +66,12 @@
             "style": {
                 "navigationBarTitleText": "校园公告"
             }
+        },
+        {
+            "path": "pages/messages/messages",
+            "style": {
+                "navigationBarTitleText": "实时消息"
+            }
         }
     ],
     "globalStyle": {

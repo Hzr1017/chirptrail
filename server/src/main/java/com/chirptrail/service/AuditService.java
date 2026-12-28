@@ -56,10 +56,11 @@ public final class AuditService {
         final String memoFinal = memo;
         final Long sid = "APPROVE".equals(action) ? speciesId : null;
         final String act = action;
+        final String riskLevelKeep = obs.get("riskLevel") == null ? null : String.valueOf(obs.get("riskLevel"));
 
         Db.tx(() -> {
-            // 条件更新：where status='PENDING' and version=?，并发审核时只有一个事务能成功
-            int rows = ObservationDao.audit(id, nextStatus, sid, memoFinal, auditorId, ver, null);
+            // 条件更新：where status='PENDING' and version=?，并发审核时只有一个事务能成功（risk_level 非空列需保留原值）
+            int rows = ObservationDao.audit(id, nextStatus, sid, memoFinal, auditorId, ver, riskLevelKeep);
             if (rows == 0) throw new BizException(409, "该记录已被其他专家处理，请刷新后重试");
             AuditDao.insert(id, auditorId, act, memoFinal);
             if ("APPROVE".equals(act)) {
@@ -69,6 +70,15 @@ public final class AuditService {
             }
             return null;
         });
+        try {
+            long ownerId = ((Number) obs.get("userId")).longValue();
+            int points = "APPROVE".equals(act) ? DictService.paramInt("points_per_approved", 10) : 0;
+            String auditorName = "";
+            Map<String, Object> auditor = com.chirptrail.dao.UserDao.findById(auditorId);
+            if (auditor != null && auditor.get("nickname") != null) auditorName = String.valueOf(auditor.get("nickname"));
+            com.chirptrail.push.PushHub.pushObservationAudited(ownerId, id, nextStatus, speciesName,
+                    String.valueOf(obs.get("proposedName") == null ? "" : obs.get("proposedName")), memoFinal, points, auditorName);
+        } catch (Exception ignored) { }
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("id", id);
         out.put("status", nextStatus);
