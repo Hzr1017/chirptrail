@@ -36,3 +36,8 @@ out/
 .cxx/
 .gradle/
 local.properties
+
+# uni-app 构建产物与测试截图（源码在 uniapp/，用 HBuilderX 或内置编译器再生成）
+uniapp/unpackage/
+uniapp/shots/
+uniapp/.hbuilderx/

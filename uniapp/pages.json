@@ -1,0 +1,83 @@
+{
+    "pages": [
+        {
+            "path": "pages/login/login",
+            "style": {
+                "navigationBarTitleText": "登录"
+            }
+        },
+        {
+            "path": "pages/home/home",
+            "style": {
+                "navigationBarTitleText": "首页"
+            }
+        },
+        {
+            "path": "pages/identify/identify",
+            "style": {
+                "navigationBarTitleText": "AI 识物上报"
+            }
+        },
+        {
+            "path": "pages/chat/chat",
+            "style": {
+                "navigationBarTitleText": "AI 自然助手",
+                "disableScroll": true
+            }
+        },
+        {
+            "path": "pages/activities/activities",
+            "style": {
+                "navigationBarTitleText": "自然观察活动"
+            }
+        },
+        {
+            "path": "pages/mine/mine",
+            "style": {
+                "navigationBarTitleText": "我的"
+            }
+        },
+        {
+            "path": "pages/species/species",
+            "style": {
+                "navigationBarTitleText": "物种图鉴"
+            }
+        },
+        {
+            "path": "pages/species-detail/species-detail",
+            "style": {
+                "navigationBarTitleText": "物种详情"
+            }
+        },
+        {
+            "path": "pages/my-obs/my-obs",
+            "style": {
+                "navigationBarTitleText": "我的观测"
+            }
+        },
+        {
+            "path": "pages/activity-detail/activity-detail",
+            "style": {
+                "navigationBarTitleText": "活动详情"
+            }
+        },
+        {
+            "path": "pages/notices/notices",
+            "style": {
+                "navigationBarTitleText": "校园公告"
+            }
+        }
+    ],
+    "globalStyle": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarBackgroundColor": "#1F7A5A",
+        "backgroundColor": "#f3f7f5",
+        "backgroundColorTop": "#f3f7f5",
+        "backgroundColorBottom": "#f3f7f5",
+        "app-plus": {
+            "titleNView": false,
+            "bounce": "none"
+        }
+    }
+}

@@ -1,0 +1,93 @@
+/* 虫鸣鸟迹 · uni-app 移动端全局样式（H5 / App 通用） */
+:root {
+  --g: #1f7a5a;
+  --g2: #2f9e6e;
+  --g-soft: #eaf5ef;
+  --ink: #1c2b26;
+  --ink2: #4a5c55;
+  --ink3: #8a9a93;
+  --line: #e6efea;
+  --bg: #f3f7f5;
+  --gold: #e8a93a;
+}
+page {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+view, text, scroll-view, input, textarea, image, button { box-sizing: border-box; }
+image { display: block; }
+.page { min-height: 100vh; padding-bottom: 78px; }
+.page-plain { min-height: 100vh; padding-bottom: 24px; }
+.img { display: block; width: 100%; height: 100%; }
+.fill { width: 100%; height: 100%; }
+.card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 6px 20px rgba(20, 60, 45, .05); }
+.muted { color: var(--ink3); }
+.small { font-size: 12px; }
+.ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.ell2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.row { display: flex; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.sec-title { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 10px; }
+.sec-title b { font-size: 16px; letter-spacing: .3px; }
+.sec-title span { font-size: 12px; color: var(--ink3); }
+
+/* 顶部渐变头 */
+.hero-head { position: relative; padding: 18px 16px 54px; color: #fff; background: linear-gradient(150deg, #0f3b2d 0%, #1b6b50 55%, #2c8c68 100%); border-radius: 0 0 26px 26px; overflow: hidden; }
+.hero-head::after { content: ''; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 201, 93, .28), transparent); }
+.hero-head::before { content: ''; position: absolute; width: 160px; height: 160px; left: -40px; bottom: -90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .14), transparent); }
+
+/* 自定义底部导航 */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; height: 56px; padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line); display: flex; align-items: center; }
+.tabbar .tb-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink3); font-size: 11px; height: 56px; }
+.tabbar .tb-item.on { color: var(--g); font-weight: 700; }
+.tabbar .tb-ico { font-size: 19px; line-height: 1; }
+
+/* 通用按钮（使用 view 模拟，避免原生 button 默认样式干扰） */
+.btn-grad { height: 46px; border-radius: 23px; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #1f7a5a, #2f9e6e); display: flex; align-items: center; justify-content: center; }
+.btn-grad:active { opacity: .9; }
+.btn-grad.disabled { opacity: .5; }
+.btn-gold { background: linear-gradient(135deg, #e8a93a, #f4c95d); color: #3c2b00; }
+.btn-plain { background: #fff; color: var(--g); border: 1px solid #bfe0d0; }
+
+/* 标签 */
+.chip { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 20px; font-size: 11.5px; background: var(--g-soft); color: #17604a; line-height: 18px; }
+.chip.gold { background: #fdf3e1; color: #9a6410; }
+.chip.red { background: #fdecea; color: #b93a32; }
+.chip.blue { background: #e8f1fb; color: #2c5f9e; }
+.chip.gray { background: #eef3f0; color: #5b6b64; }
+.chip.white { background: rgba(255, 255, 255, .18); color: #fff; }
+
+/* 底部弹层 */
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 999; background: rgba(0, 0, 0, .5); display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet { background: #fff; border-radius: 22px 22px 0 0; padding: 6px 16px 26px; max-height: 86vh; overflow-y: auto; }
+.sheet-title { font-size: 17px; font-weight: 800; text-align: center; padding: 10px 0 14px; }
+
+/* 空态 */
+.empty-box { text-align: center; padding: 38px 0 26px; color: var(--ink3); font-size: 13px; }
+.empty-box .e-ico { font-size: 44px; margin-bottom: 8px; opacity: .85; }
+
+/* 表单 */
+.f-label { font-size: 12.5px; color: var(--ink2); margin: 12px 2px 6px; font-weight: 600; }
+.f-label .req { color: #d9534f; font-style: normal; }
+.field { padding: 11px 12px; background: #f7faf8; border-radius: 10px; font-size: 14px; color: var(--ink); }
+.field-area { width: 100%; min-height: 76px; padding: 11px 12px; background: #f7faf8; border-radius: 10px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { padding: 6px 13px; border-radius: 18px; border: 1px solid var(--line); font-size: 12.5px; color: var(--ink2); background: #fff; }
+.pick.on { border-color: var(--g2); background: var(--g-soft); color: var(--g); font-weight: 700; }
+.pick-box { height: 40px; border-radius: 10px; background: #f7faf8; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13.5px; color: var(--ink); }
+.pick-box .arr { color: var(--ink3); }
+
+/* 二级页自定义导航栏 */
+.nav-bar { position: fixed; left: 0; right: 0; top: 0; z-index: 90; background: #fff; border-bottom: 1px solid var(--line); padding-top: var(--status-bar-height); }
+.nav-inner { height: 46px; display: flex; align-items: center; position: relative; padding: 0 12px; }
+.nav-back { position: absolute; left: 8px; top: 0; height: 46px; min-width: 44px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--ink); }
+.nav-title { flex: 1; text-align: center; font-size: 16px; font-weight: 700; color: var(--ink); }
+.nav-holder { height: 46px; padding-top: var(--status-bar-height); }
+
+/* 加载 */
+.loading-line { text-align: center; color: var(--ink3); font-size: 12.5px; padding: 14px 0; }
+.more-btn { height: 42px; margin: 6px 0 10px; border-radius: 21px; border: 1px solid #bfe0d0; background: #fff; color: var(--g); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.end-line { text-align: center; font-size: 11.5px; color: #a9b8b1; padding: 10px 0 4px; margin: 0; }
