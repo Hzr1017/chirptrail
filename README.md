@@ -1,7 +1,12 @@
 # 虫鸣鸟迹 · 校园生物多样性公民观测与智能识别平台
 
+> 公开代码仓库：https://github.com/Hzr1017/chirptrail （组长创建，全组成员按分支协作上传/下载）
 > 《数字化系统开发课程设计》课程设计项目（2024 级人工智能创新 3B 班）
-> 组员：黄志锐（组长）、李响、项泓泽、郭城煜　　指导教师：孟哓伟
+> 组员：黄志锐（组长）、李响、项泓泽、郭城煜　　指导教师：孟晓伟
+
+- **GitHub 公开仓库**：https://github.com/Hzr1017/chirptrail
+- **克隆命令**：`git clone https://github.com/Hzr1017/chirptrail.git`
+- **分支模型**：`main`（稳定主线）、`dev`（集成分支）及 6 个 `feature/*` 功能分支（AI 服务、文档、框架认证、观测与移动端、大屏与活动、物种与审核）。
 
 ## 1. 项目简介
 
@@ -9,7 +14,7 @@
 由本地部署的 **图像分类模型** 给出 Top-3 候选，由 **本地大模型** 提供识物问答、科普、润色与审核辅助，再由审核专家在图鉴体系中确认物种，
 最终沉淀为可统计、可视化的校园生物多样性数据，并以 **数据可视化大屏** 对外展示。
 
-系统按角色划分为 4 个端、24 项功能，共 17 张数据表、111 条接口：
+系统按角色划分为 4 个端、24 项功能，共 17 张数据表、117 条接口：
 
 | 端 | 使用者 | 主要功能 |
 | --- | --- | --- |
@@ -127,13 +132,13 @@ cd mobile && npm install && npm run build
 | 包 | 说明 |
 | --- | --- |
 | `framework` | `Router`（路由注册、`{id}` 路径变量、角色声明、写操作日志标记）、`Ctx`（请求参数解析与 JSON 输出） |
-| `web` | `ApiServlet`（前端控制器：路由匹配、401/403/404、异常转换、操作日志）、`AuthFilter`（JWT 解析 → ThreadLocal）、`SpaFallbackFilter`（history 路由深层链接回退到 index.html，返回 200）、`MediaServlet`（图片只读访问）、`Routes`（111 条路由集中注册）、`AppListener`（启动初始化连接池、模型与配置） |
+| `web` | `ApiServlet`（前端控制器：路由匹配、401/403/404、异常转换、操作日志）、`AuthFilter`（JWT 解析 → ThreadLocal）、`SpaFallbackFilter`（history 路由深层链接回退到 index.html，返回 200）、`MediaServlet`（图片只读访问）、`Routes`（117 条路由集中注册）、`AppListener`（启动初始化连接池、模型与配置） |
 | `common` | `Result`、`PageResult`、`BizException`、`JwtUtil`（HS256 + 黑名单）、`UserContext`、`Validate`、`StrUtil`、`JsonUtil`、`Metrics` |
 | `config` | `AppConfig`（配置加载 + 环境变量覆盖）、`Db`（手写连接池、参数化查询、事务 `tx`） |
 | `ai` | `ImageClassifier`（MobileNetV2 推理：缩放 256 → 裁剪 224 → 归一化 → Softmax → TopK）、`LlmClient`（Ollama / OpenAI 双协议适配） |
 | `service` | 16 个业务服务：`AuthService`、`UserService`、`SpeciesService`、`RegionService`、`ObservationService`、`AuditService`、`AiService`、`ChatService`、`ActivityService`、`NoticeService`、`FeedbackService`、`DictService`、`FileService`、`LogService`、`StatsService`、`CommonFill` |
 | `dao` | 15 个 DAO，全部使用 PreparedStatement 参数化 SQL |
-| `controller` | 17 个控制器，仅做参数解析与调用服务，共声明 111 条路由 |
+| `controller` | 18 个控制器，仅做参数解析与调用服务，共声明 117 条路由 |
 
 关键设计：
 
